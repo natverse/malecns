@@ -4,7 +4,8 @@
 #'   use with \pkg{dplyr} verbs. Nothing is read until you
 #'   \code{dplyr::\link[dplyr]{collect}} the result.
 #'
-#' @details This needs a local table of synapses as well as the \pkg{duckdb} and
+#' @details This needs a local table of synapses, which you can get with
+#'   \code{\link{mcns_download_synapses}}, as well as the \pkg{duckdb} and
 #'   \pkg{dbplyr} packages. The \code{malecns.synapses} option records the
 #'   location of the table. The table is made by \code{data-raw/synapse-table.R}
 #'   in the package source.
@@ -41,13 +42,14 @@
 #'     8 nm voxels
 #'   \item \code{conf_pre,conf_post} confidence scores
 #'   }
-#' @seealso \code{\link{mcns_synapses_in_mesh}},
+#' @seealso \code{\link{mcns_download_synapses}},
+#'   \code{\link{mcns_synapses_in_mesh}},
 #'   \code{\link{mcns_connection_table}}
 #' @export
 #' @examples
 #' \dontrun{
 #' library(dplyr)
-#' options(malecns.synapses="path/to/syn-partners-male-cns-v1.0-minconf-0.5-neurons.parquet")
+#' mcns_download_synapses()
 #' # outputs of DNa02 by neuropil
 #' dna02 <- mcns_ids("DNa02")
 #' mcns_synapse_data() %>%
@@ -78,8 +80,8 @@ mcns_synapse_data <- function(details=FALSE, all_segments=FALSE,
                               dataset=getOption("malecns.dataset",
                                                 default = "male-cns:v1.0")) {
   if(is.null(path))
-    stop("Please set option malecns.synapses to the location of the synapse ",
-         "table.\nSee ?mcns_synapse_data for details.")
+    stop("Please use mcns_download_synapses() to download the synapse table or ",
+         "set option malecns.synapses to its location.")
   path=path.expand(path)
   if(isTRUE(all_segments)) {
     if(!grepl("-neurons\\.parquet$", path))

@@ -44,7 +44,8 @@ Returns a lazy \pkg{dbplyr} table with one row per synapse for
   \code{dplyr::\link[dplyr]{collect}} the result.
 }
 \details{
-This needs a local table of synapses as well as the \pkg{duckdb} and
+This needs a local table of synapses, which you can get with
+  \code{\link{mcns_download_synapses}}, as well as the \pkg{duckdb} and
   \pkg{dbplyr} packages. The \code{malecns.synapses} option records the
   location of the table. The table is made by \code{data-raw/synapse-table.R}
   in the package source.
@@ -63,7 +64,7 @@ This needs a local table of synapses as well as the \pkg{duckdb} and
 \examples{
 \dontrun{
 library(dplyr)
-options(malecns.synapses="path/to/syn-partners-male-cns-v1.0-minconf-0.5-neurons.parquet")
+mcns_download_synapses()
 # outputs of DNa02 by neuropil
 dna02 <- mcns_ids("DNa02")
 mcns_synapse_data() \%>\%
@@ -91,6 +92,7 @@ mcns_synapse_data(details = TRUE) \%>\%
 }
 }
 \seealso{
-\code{\link{mcns_synapses_in_mesh}},
+\code{\link{mcns_download_synapses}},
+  \code{\link{mcns_synapses_in_mesh}},
   \code{\link{mcns_connection_table}}
 }

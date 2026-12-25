@@ -23,6 +23,7 @@ reference:
   - '`mcns_cached_connections`'
   - '`mcns_download_connections`'
   - '`mcns_download_meta`'
+  - '`mcns_download_synapses`'
   - '`mcns_synapse_data`'
   - '`mcns_synapses_in_mesh`'
   - '`mcns_cosine_plot`'

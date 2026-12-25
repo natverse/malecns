@@ -9,13 +9,20 @@
 #'   every neuron in a public release. \code{\link{mcns_neuprint_meta}} then
 #'   uses this copy, so that queries are faster and always give the same answer.
 #'
+#'   \code{mcns_download_synapses} downloads a table of every synapse between
+#'   neurons in a public release (1.3 GB for \code{male-cns:v1.0}) for use with
+#'   \code{\link{mcns_synapse_data}}.
+#'
 #' @details You only need to download each file once. In later sessions either
 #'   call the same function again, which will use the existing file, or set the
 #'   option shown in the message, for example in your \code{.Rprofile}. Set the
 #'   option to \code{NULL} to go back to neuprint.
 #'
-#'   An interrupted connection table download will carry on from where it
-#'   stopped when you call the function again.
+#'   An interrupted connection or synapse table download will carry on from
+#'   where it stopped when you call the function again.
+#'   \code{mcns_download_synapses} will tell you if there is a newer version of
+#'   the table (based on its size and date) but only replaces your copy when you
+#'   use \code{refresh=TRUE}.
 #'
 #'   Metadata come from neuprint and take about a minute to fetch (10 MB on
 #'   disk). Annotations for a release can still be updated in neuprint. Your copy
@@ -31,8 +38,9 @@
 #' @param dir Folder for the file. Defaults to a
 #'   \code{rappdirs::\link[rappdirs]{user_data_dir}} for this package.
 #'
-#' @return The path to the file, invisibly. The \code{malecns.connections} or
-#'   \code{malecns.meta} option is set to this path for the current session.
+#' @return The path to the file, invisibly. The \code{malecns.connections},
+#'   \code{malecns.meta} or \code{malecns.synapses} option is set to this path
+#'   for the current session.
 #' @export
 #' @examples
 #' \dontrun{
@@ -43,6 +51,9 @@
 #' mcns_neuprint_meta('/type:LC1.*')
 #' # when was this copy made?
 #' attr(readRDS(getOption("malecns.meta")), "downloaded")
+#'
+#' mcns_download_synapses()
+#' mcns_synapse_data()
 #' }
 mcns_download_connections <- function(
     dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
@@ -57,8 +68,24 @@ mcns_download_connections <- function(
   use_file("malecns.connections", path)
 }
 
-#' @param refresh Whether to replace an existing copy with the latest metadata
-#'   from neuprint.
+#' @rdname mcns_download_connections
+#' @export
+mcns_download_synapses <- function(
+    dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
+    dir=NULL, refresh=FALSE) {
+  version=release_version(dataset)
+  f=sprintf("syn-partners-male-cns-%s-minconf-0.5-neurons.parquet", version)
+  url=paste0("https://flyem.mrc-lmb.cam.ac.uk/flyconnectome/malecns/", f)
+  path=file.path(mcns_data_dir(dir), f)
+  if(!file.exists(path) || (refresh && !isFALSE(remote_file_newer(url, path))))
+    download_file(url, path)
+  else if(!refresh && isTRUE(remote_file_newer(url, path)))
+    message("There is a newer version of the synapse table. ",
+            "Use refresh=TRUE to download it.")
+  use_file("malecns.synapses", path)
+}
+
+#' @param refresh Whether to replace an existing copy with the latest version.
 #' @rdname mcns_download_connections
 #' @export
 mcns_download_meta <- function(

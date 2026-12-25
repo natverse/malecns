@@ -94,6 +94,36 @@ test_that("remote_file_newer is quiet when offline", {
   expect_true(is.na(remote_file_newer(url, out)))
 })
 
+test_that("synapse table is only replaced on request", {
+  skip_if_not_installed("curl")
+  td <- tempfile("dl")
+  op <- options(malecns.synapses = NULL)
+  on.exit({options(op); unlink(td, recursive = TRUE)})
+  n <- 0
+  newer <- FALSE
+  local_mocked_bindings(
+    download_file = function(url, path) {
+      n <<- n + 1
+      writeLines(url, path)
+    },
+    remote_file_newer = function(url, path) newer)
+  get <- function(...)
+    capture_messages(mcns_download_synapses("male-cns:v1.0", dir = td, ...))
+  get()
+  p <- getOption("malecns.synapses")
+  expect_match(readLines(p), "^https://flyem.mrc.*v1.0.*-neurons.parquet$")
+  expect_false(any(grepl("newer", get())))
+  get(refresh = TRUE)
+  newer <- NA # offline
+  expect_false(any(grepl("newer", get())))
+  expect_equal(n, 1)
+  newer <- TRUE
+  expect_true(any(grepl("newer", get())))
+  expect_equal(n, 1)
+  get(refresh = TRUE)
+  expect_equal(n, 2)
+})
+
 test_that("downloaded metadata can replace neuprint", {
   td <- tempfile("meta")
   op <- options(malecns.meta = NULL, malecns.dataset = "male-cns:v1.0")
