@@ -1,5 +1,7 @@
 # malecns (development version)
 
+* New `malecns.connections` option lets another package supply the connectivity used by `mcns_connection_table()` and `mcns_cosine_plot()`. The default is unchanged. See `mcns_connection_fun()`.
+
 # malecns 0.4.2
 
 * Default dataset is now `male-cns:v1.0`, the public release (previously `male-cns:v0.9`). `male-cns:v0.9` is still selectable via `choose_mcns_dataset()` / `with_mcns()` if you need it.

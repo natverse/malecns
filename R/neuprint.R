@@ -94,10 +94,9 @@ mcns_connection_table <- function(ids, partners=c("inputs", "outputs"),
                                   conn=mcns_neuprint(), ...) {
   # malevnc::manc_connection_table(ids=ids, partners=partners, moredetails = moredetails, conn=conn, summary=summary, ...)
   ids=mcns_ids(ids)
-  res=neuprintr::neuprint_connection_table(ids, partners=partners, details = T,
-                                           threshold = threshold, conn=conn,
-                                           summary=summary,
-                                           roi=roi, by.roi=by.roi, ...)
+  connfun=mcns_connection_fun()
+  res=connfun(ids, partners=partners, details = T, threshold = threshold,
+              conn=conn, summary=summary, roi=roi, by.roi=by.roi, ...)
   if(!is.logical(moredetails)) {
     extrafields=moredetails;  moredetails=T
   } else extrafields=NULL
