@@ -46,8 +46,8 @@ neurons_cache <- new.env(parent = emptyenv())
 #'
 #' @details The file to download is
 #'   \code{connectome-weights-male-cns-v1.0-minconf-0.5.feather} (about 1 GB).
-#'   The easiest way to use it is to set an option, for example in your
-#'   \code{.Rprofile}:
+#'   The easiest way to get it is \code{\link{mcns_download_connections}}. If you
+#'   already have a copy, set an option, for example in your \code{.Rprofile}:
 #'
 #'   \code{options(malecns.connections="/path/to/connectome-weights-male-cns-v1.0-minconf-0.5.feather")}
 #'
@@ -76,7 +76,8 @@ neurons_cache <- new.env(parent = emptyenv())
 #' @return A function suitable for the \code{malecns.connections} option. See
 #'   \code{\link{mcns_connection_fun}}.
 #' @export
-#' @seealso \code{\link{mcns_connection_table}}
+#' @seealso \code{\link{mcns_connection_table}},
+#'   \code{\link{mcns_download_connections}}
 #' @examples
 #' \dontrun{
 #' options(malecns.connections=
