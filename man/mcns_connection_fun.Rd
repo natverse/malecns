@@ -11,9 +11,10 @@ A function, by default
   \code{\link[neuprintr]{neuprint_connection_table}}.
 }
 \description{
-Normally connectivity comes from neuprint. Packages that provide
-  another version of the connectivity for the same neurons can set the
-  \code{malecns.connections} option to replace it.
+Normally connectivity comes from neuprint. Set the
+  \code{malecns.connections} option to read it from somewhere else, either
+  the path to a downloaded table (see \code{\link{mcns_cached_connections}})
+  or a function provided by another package.
 }
 \details{
 \code{\link{mcns_connection_table}} and
@@ -31,5 +32,6 @@ Normally connectivity comes from neuprint. Packages that provide
 mcns_connection_fun()
 }
 \seealso{
-\code{\link{mcns_connection_table}}
+\code{\link{mcns_connection_table}},
+  \code{\link{mcns_cached_connections}}
 }

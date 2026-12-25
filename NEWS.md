@@ -1,6 +1,7 @@
 # malecns (development version)
 
 * New `malecns.connections` option lets another package supply the connectivity used by `mcns_connection_table()` and `mcns_cosine_plot()`. The default is unchanged. See `mcns_connection_fun()`.
+* The `malecns.connections` option can also be the path to a connection table downloaded from <https://male-cns.janelia.org/download/>. Results are the same as from neuprint, but large queries are much faster. See `mcns_cached_connections()`.
 
 # malecns 0.4.2
 

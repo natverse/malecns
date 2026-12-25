@@ -15,6 +15,7 @@ License: GPL (>= 3)
 Encoding: UTF-8
 LazyData: true
 Suggests:
+    arrow,
     spelling,
     remotes,
     testthat (>= 3.0.0),

@@ -6,8 +6,9 @@
 #'   \item \code{malecns.dataset} This is to used to keep track of the active
 #'   malecns dataset.
 #'
-#'   \item \code{malecns.connections} An optional function to read
-#'   connectivity from somewhere other than neuprint. See
+#'   \item \code{malecns.connections} Optional path to a downloaded
+#'   connection table, to be used in place of neuprint. See
+#'   \code{\link{mcns_cached_connections}}. It can also be a function. See
 #'   \code{\link{mcns_connection_fun}}.
 #'
 #'   }
