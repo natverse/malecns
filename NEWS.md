@@ -4,6 +4,7 @@
 * The `malecns.connections` option can also be the path to a connection table downloaded from <https://male-cns.janelia.org/download/>. Results are the same as from neuprint, but large queries are much faster. See `mcns_cached_connections()`.
 * New `mcns_download_connections()` downloads the connection table for a public release and starts using it.
 * New `mcns_download_meta()` keeps a local copy of the metadata for all neurons in a public release. `mcns_neuprint_meta()` then uses it, giving faster queries whose results only change when you refresh the copy. Partner names and types from a downloaded connection table use the same copy.
+* New `mcns_synapse_data()` gives access to every synapse between neurons as a lazy table for use with dplyr. This needs a local copy of the synapse table, which you can get with `mcns_download_synapses()`. `mcns_synapses_in_mesh()` finds the synapses inside a mesh.
 
 # malecns 0.4.2
 
