@@ -56,6 +56,40 @@ test_that("synapse table", {
     ignore_attr = "row.names")
 })
 
+test_that("synapses in mesh", {
+  op <- options(malecns.synapses = f, malecns.dataset = "male-cns:v1.0")
+  on.exit(options(op))
+  # a tetrahedron, so not all points in the bounding box are inside
+  raw <- rgl::tmesh3d(
+    rbind(c(-1, -1, 2000, -1), c(-1, 100000, -1, -1), c(-1, -1, -1, 30), 1),
+    rbind(c(1, 1, 1, 2), c(2, 3, 4, 4), c(3, 4, 2, 3)))
+  nm <- raw
+  nm$vb[1:3, ] <- nm$vb[1:3, ] * 8
+  isin <- function(x, y, z)
+    x > -1 & y > -1 & z > -1 & (x + 1) / 2001 + (y + 1) / 100001 + (z + 1) / 31 < 1
+  pre <- with(synapses, isin(x_pre, y_pre, z_pre))
+  post <- with(synapses, isin(x_post, y_post, z_post))
+  expect_false(identical(pre, post))
+  inbox <- with(synapses, x_pre <= 2000 & y_pre <= 100000 & z_pre <= 30)
+  expect_lt(sum(pre), sum(inbox))
+
+  check <- function(res, expected)
+    expect_equal(as.data.frame(res)[colnames(synapses)], synapses[expected, ],
+                 ignore_attr = "row.names")
+  check(mcns_synapses_in_mesh(nm), pre)
+  check(mcns_synapses_in_mesh(raw, units = "raw"), pre)
+  check(mcns_synapses_in_mesh(nm, point = "post"), post)
+  check(mcns_synapse_data(details = TRUE) %>%
+          filter(body_post == 10002) %>%
+          mcns_synapses_in_mesh(surf = nm), pre & synapses$body_post == 10002)
+  # also works for a normal data frame
+  check(mcns_synapses_in_mesh(nm, syn = synapses), pre)
+
+  far <- raw
+  far$vb[1, ] <- far$vb[1, ] + 5000
+  expect_equal(nrow(mcns_synapses_in_mesh(far, units = "raw")), 0L)
+})
+
 test_that("problems with the synapse table", {
   op <- options(malecns.synapses = NULL, malecns.dataset = "male-cns:v1.0")
   on.exit(options(op))

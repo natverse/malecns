@@ -41,7 +41,8 @@
 #'     8 nm voxels
 #'   \item \code{conf_pre,conf_post} confidence scores
 #'   }
-#' @seealso \code{\link{mcns_connection_table}}
+#' @seealso \code{\link{mcns_synapses_in_mesh}},
+#'   \code{\link{mcns_connection_table}}
 #' @export
 #' @examples
 #' \dontrun{
@@ -99,6 +100,60 @@ mcns_synapse_data <- function(details=FALSE, all_segments=FALSE,
            dataset, "`.\nSee ?choose_mcns_dataset")
   }
   dplyr::tbl(con, dplyr::sql(synapse_table_sql(path, details = details)))
+}
+
+#' Find synapses inside a mesh
+#'
+#' @details Synapses inside the bounding box of the mesh are read into R and
+#'   then tested with \code{nat::\link[nat]{pointsinside}}. This is much faster
+#'   when the natcpp package is installed.
+#'
+#' @param surf A mesh (\code{mesh3d} or \code{hxsurf}).
+#' @param syn A table of synapses with positions in 8 nm voxels, normally from
+#'   \code{\link{mcns_synapse_data}}. Filter this first if you only want some
+#'   neurons.
+#' @param point Whether the presynaptic or postsynaptic location must be inside
+#'   the mesh.
+#' @param units Units of \code{surf}. Use \code{raw} for 8 nm voxels, which
+#'   includes the meshes from
+#'   \code{neuprintr::\link[neuprintr]{neuprint_ROI_mesh}}.
+#'
+#' @return A data frame with the rows of \code{syn} that are inside the mesh.
+#' @seealso \code{\link{mcns_synapse_data}}
+#' @export
+#' @examples
+#' \dontrun{
+#' library(dplyr)
+#' # everything inside the right lateral horn
+#' lh <- neuprintr::neuprint_ROI_mesh("LH(R)", conn = mcns_neuprint())
+#' lhsyn <- mcns_synapses_in_mesh(lh, units = "raw")
+#' # connection strengths inside that region
+#' count(lhsyn, body_pre, body_post, name = "weight", sort = TRUE)
+#'
+#' # just the outputs of some neurons
+#' lhns <- mcns_ids("/type:LHAV.*")
+#' mcns_synapse_data(details = TRUE) %>%
+#'   filter(body_pre %in% lhns) %>%
+#'   mcns_synapses_in_mesh(surf = lh, units = "raw")
+#' }
+mcns_synapses_in_mesh <- function(surf, syn=mcns_synapse_data(details = TRUE),
+                                  point=c("pre", "post"),
+                                  units=c("nm", "microns", "um", "raw")) {
+  point=match.arg(point)
+  units=match.arg(units)
+  cols=paste0(c("x", "y", "z"), "_", point)
+  bb=unname(mcns_xyz(apply(xyzmatrix(surf), 2, range), inunits = units,
+                     outunits = "raw"))
+  syn <- syn %>%
+    dplyr::filter(dplyr::between(.data[[!!cols[1]]], !!bb[1,1], !!bb[2,1]),
+                  dplyr::between(.data[[!!cols[2]]], !!bb[1,2], !!bb[2,2]),
+                  dplyr::between(.data[[!!cols[3]]], !!bb[1,3], !!bb[2,3])) %>%
+    dplyr::collect()
+  if(nrow(syn)==0) return(syn)
+  # many synapses share a T-bar, so test each position once
+  pts=dplyr::distinct(syn, dplyr::across(dplyr::all_of(cols)))
+  xyz=mcns_xyz(as.matrix(pts), inunits = "raw", outunits = units)
+  dplyr::semi_join(syn, pts[nat::pointsinside(xyz, surf), ], by = cols)
 }
 
 .synapses <- new.env(parent = emptyenv())

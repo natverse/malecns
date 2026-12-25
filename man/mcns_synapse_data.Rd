@@ -91,5 +91,6 @@ mcns_synapse_data(details = TRUE) \%>\%
 }
 }
 \seealso{
-\code{\link{mcns_connection_table}}
+\code{\link{mcns_synapses_in_mesh}},
+  \code{\link{mcns_connection_table}}
 }
