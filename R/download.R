@@ -154,27 +154,64 @@ use_file <- function(option, path) {
   invisible(path)
 }
 
-# Resumable download that only creates `path` once it is complete
+# Size, time and version (etag) of a remote file without downloading it.
+# accept_encoding stops servers from compressing the file as they send it, since
+# then we would not know the size and could not continue partial downloads.
+remote_file_info <- function(url) {
+  h=curl::new_handle(nobody = TRUE, filetime = TRUE, failonerror = TRUE,
+                     accept_encoding = "identity", connecttimeout = 10)
+  res=curl::curl_fetch_memory(url, handle = h)
+  headers=curl::parse_headers_list(res$headers)
+  etag=headers[["etag"]]
+  size=headers[["content-length"]]
+  list(size=if(is.null(size)) NA_real_ else as.numeric(size),
+       modified=res$modified,
+       etag=if(is.null(etag)) "" else gsub("^W/|\"", "", etag))
+}
+
+# Is there a newer version of a file? NA if we cannot tell e.g. when offline
+remote_file_newer <- function(url, path) {
+  info=tryCatch(remote_file_info(url), error = function(e) NULL)
+  if(is.null(info)) return(NA)
+  # allow for file systems with coarse times
+  isTRUE(info$size != file.size(path)) ||
+    isTRUE(info$modified > file.mtime(path) + 2)
+}
+
+# Resumable download that only creates `path` once it is complete. `path` will
+# have the same modification time as the remote file.
 download_file <- function(url, path) {
   check_package_available("curl")
-  part=paste0(path, ".part")
-  message("Downloading ", url)
-  res=curl::multi_download(url, part, resume = TRUE, timeout = 0)
-  if(!isTRUE(res$success) || !res$status_code %in% c(0, 200, 206)) {
-    # the partial file cannot be continued
-    if(res$status_code %in% c(404, 416)) unlink(part)
-    stop("Download failed",
-         if(!is.na(res$error)) paste0(": ", res$error)
-         else paste0(" (status ", res$status_code, ")"),
-         ". Please try again to continue it.")
+  info=tryCatch(remote_file_info(url), error = function(e)
+    stop("Download failed: ", conditionMessage(e), call. = FALSE))
+  # name partial files by version so that we never join two different ones
+  version=c(if(nzchar(info$etag)) info$etag else as.numeric(info$modified),
+            info$size)
+  part=paste0(path, ".", gsub("[^A-Za-z0-9]+", "-",
+                              paste(version, collapse = "-")), ".part")
+  parts=list.files(dirname(path), full.names = TRUE)
+  parts=parts[startsWith(basename(parts), paste0(basename(path), ".")) &
+                endsWith(parts, ".part")]
+  unlink(parts[basename(parts) != basename(part)])
+
+  done=if(file.exists(part)) file.size(part) else 0
+  if(!isTRUE(done == info$size)) {
+    message(if(done > 0) "Continuing download of " else "Downloading ", url,
+            if(!is.na(info$size)) sprintf(" (%.0f MB)", (info$size-done)/1e6))
+    res=curl::multi_download(url, part, resume = TRUE, timeout = 0,
+                             accept_encoding = "identity", failonerror = TRUE)
+    if(!isTRUE(res$success))
+      stop("Download failed", if(!is.na(res$error)) paste0(": ", res$error),
+           ". Please try again to continue it.")
   }
   # Google storage gives the md5 of the file as its etag
-  etag=curl::parse_headers_list(unlist(res$headers))[["etag"]]
-  md5=stringr::str_match(if(is.null(etag)) "" else etag, "^\"([0-9a-f]{32})\"$")[,2]
-  if(!is.na(md5) && !identical(unname(tools::md5sum(part)), md5)) {
+  if(isTRUE(file.size(part) != info$size) ||
+     (grepl("^[0-9a-f]{32}$", info$etag) &&
+      !identical(unname(tools::md5sum(part)), info$etag))) {
     unlink(part)
     stop("The downloaded file is damaged. Please try again.")
   }
+  if(!is.na(info$modified)) Sys.setFileTime(part, info$modified)
   file.rename(part, path)
   invisible(path)
 }
