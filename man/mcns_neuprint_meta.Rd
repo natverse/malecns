@@ -48,6 +48,10 @@ in contrast to \code{\link[malevnc]{manc_neuprint_meta}} we leave
   bodyids as numeric (doubles) since flyem now guarantee them to be less than
   2^53 i.e. within the range in which doubles can exactly represent numeric
   ids.
+
+Repeated queries for a public release are remembered for up to 24
+  hours within an R session. To keep a copy of the metadata between sessions,
+  see \code{\link{mcns_download_meta}}.
 }
 \examples{
 \donttest{

@@ -9,16 +9,25 @@
 Provides access to the latest 'Janelia FlyEM' datasets by providing a thin wrapper around the 'malevnc' package.
 }
 \section{Package Options}{
- There is just one package option:
+ There are two package options:
 
 \itemize{
 
   \item \code{malecns.dataset} This is to used to keep track of the active
   malecns dataset.
 
+  \item \code{malecns.connections} Optional path to a downloaded
+  connection table, to be used in place of neuprint. See
+  \code{\link{mcns_cached_connections}}. It can also be a function. See
+  \code{\link{mcns_connection_fun}}.
+
+  \item \code{malecns.meta} Optional path to a downloaded copy of the neuron
+  metadata, to be used in place of neuprint. See
+  \code{\link{mcns_download_meta}}.
+
   }
 
-  This is now of more than internal use as you can use it run your code
+  \code{malecns.dataset} is now of more than internal use as you can use it run your code
   against the default public snapshot or the private production dataset. There are
   essentially three main ways to do this, from safest/least intrusive to most
   intrusive. I recommend using option 1 for one-off queries and option 2 if

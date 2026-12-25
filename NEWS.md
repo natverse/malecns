@@ -1,5 +1,10 @@
 # malecns (development version)
 
+* New `malecns.connections` option lets another package supply the connectivity used by `mcns_connection_table()` and `mcns_cosine_plot()`. The default is unchanged. See `mcns_connection_fun()`.
+* The `malecns.connections` option can also be the path to a connection table downloaded from <https://male-cns.janelia.org/download/>. Results are the same as from neuprint, but large queries are much faster. See `mcns_cached_connections()`.
+* New `mcns_download_connections()` downloads the connection table for a public release and starts using it.
+* New `mcns_download_meta()` keeps a local copy of the metadata for all neurons in a public release. `mcns_neuprint_meta()` then uses it, giving faster queries whose results only change when you refresh the copy. Partner names and types from a downloaded connection table use the same copy.
+
 # malecns 0.4.2
 
 * Default dataset is now `male-cns:v1.0`, the public release (previously `male-cns:v0.9`). `male-cns:v0.9` is still selectable via `choose_mcns_dataset()` / `with_mcns()` if you need it.

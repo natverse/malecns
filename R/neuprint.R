@@ -94,10 +94,9 @@ mcns_connection_table <- function(ids, partners=c("inputs", "outputs"),
                                   conn=mcns_neuprint(), ...) {
   # malevnc::manc_connection_table(ids=ids, partners=partners, moredetails = moredetails, conn=conn, summary=summary, ...)
   ids=mcns_ids(ids)
-  res=neuprintr::neuprint_connection_table(ids, partners=partners, details = T,
-                                           threshold = threshold, conn=conn,
-                                           summary=summary,
-                                           roi=roi, by.roi=by.roi, ...)
+  connfun=mcns_connection_fun()
+  res=connfun(ids, partners=partners, details = T, threshold = threshold,
+              conn=conn, summary=summary, roi=roi, by.roi=by.roi, ...)
   if(!is.logical(moredetails)) {
     extrafields=moredetails;  moredetails=T
   } else extrafields=NULL
@@ -131,6 +130,9 @@ mcns_connection_table <- function(ids, partners=c("inputs", "outputs"),
 #'   \code{\link[neuprintr]{neuprint_get_meta}}
 #' @return A data.frame with one row for each (unique) input id and NAs for all
 #'   columns except bodyid when neuprint holds no metadata.
+#' @details Repeated queries for a public release are remembered for up to 24
+#'   hours within an R session. To keep a copy of the metadata between sessions,
+#'   see \code{\link{mcns_download_meta}}.
 #' @export
 #' @family annotations
 #' @examples
@@ -158,7 +160,11 @@ mcns_connection_table <- function(ids, partners=c("inputs", "outputs"),
 #' mnm.nscprt %>% count()
 mcns_neuprint_meta <- function(ids=NULL, conn=mcns_neuprint(), roiInfo=FALSE,
                                simplify.xyz=TRUE, cache=NA, ...) {
-  res=with_mcns(malevnc::manc_neuprint_meta(ids,conn=conn, roiInfo = roiInfo, fields.regex.exclude='^col_[0-9]+', ...))
+  res=NULL
+  if(isFALSE(roiInfo) && ...length()==0)
+    res=downloaded_meta(ids, conn=conn)
+  if(is.null(res))
+    res=with_mcns(neuprint_meta_raw(ids, conn=conn, roiInfo = roiInfo, ...))
   res$bodyid=as.numeric(res$bodyid)
   # sort by body if if we were relying on dvid annotations
   if(simplify.xyz) {
@@ -168,6 +174,11 @@ mcns_neuprint_meta <- function(ids=NULL, conn=mcns_neuprint(), roiInfo=FALSE,
     }
   }
   if(is.null(ids)) res[order(res$bodyid), ] else res
+}
+
+neuprint_meta_raw <- function(ids, conn, ...) {
+  malevnc::manc_neuprint_meta(ids, conn=conn,
+                              fields.regex.exclude='^col_[0-9]+', ...)
 }
 
 

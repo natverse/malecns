@@ -62,10 +62,13 @@ mcns_cosine_plot <- function(ids, partners=c("output", "input"), group=FALSE,
       mcns_predict_group(df, method = ifelse(predict.manc, 'fullauto', 'auto'))
     }
   }
-  xt.cm <- neuprintr::neuprint_cosine_matrix(ids, group = group, groupfun=groupfun,
-                                             partners = partners, threshold = threshold,
-                                             conn = mcns_neuprint(),
-                                             details=c("instance","type", "group","mancGroup", "mancBodyid"))
+  xt.cm <- if(is.null(getOption("malecns.connections")))
+    neuprintr::neuprint_cosine_matrix(ids, group = group, groupfun=groupfun,
+                                      partners = partners, threshold = threshold,
+                                      conn = mcns_neuprint(),
+                                      details=c("instance","type", "group","mancGroup", "mancBodyid"))
+  else mcns_cosine_matrix(ids, group = group, groupfun = groupfun,
+                          partners = partners, threshold = threshold)
   xt.cm=coconat::prepare_cosine_matrix(xt.cm, partners=partners, action=action)
   if(is.character(labRow) && length(labRow)==1 && any(grepl("\\{", labRow))) {
     metadata.source=match.arg(metadata.source)
