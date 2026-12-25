@@ -162,8 +162,13 @@ query_connections <- function(tab, ids, partners, threshold, summary, neurons) {
     dplyr::select(-"bodyid")
 }
 
-# All neurons (i.e. not fragments) in neuprint, fetched once per session
+# All neurons (i.e. not fragments) in neuprint, from the downloaded metadata if
+# available, otherwise fetched once per session
 mcns_neuron_list <- function(conn) {
+  meta=downloaded_meta_table(conn)
+  if(!is.null(meta))
+    return(data.frame(bodyid=as.numeric(meta$bodyid), name=meta$name,
+                      type=meta$type))
   if(is.null(neurons_cache[[conn$dataset]])) {
     nc=neuprintr::neuprint_fetch_custom(
       "MATCH (n:Neuron) RETURN n.bodyId AS bodyid, n.instance AS name, n.type AS type",

@@ -21,6 +21,10 @@ Provides access to the latest 'Janelia FlyEM' datasets by providing a thin wrapp
   \code{\link{mcns_cached_connections}}. It can also be a function. See
   \code{\link{mcns_connection_fun}}.
 
+  \item \code{malecns.meta} Optional path to a downloaded copy of the neuron
+  metadata, to be used in place of neuprint. See
+  \code{\link{mcns_download_meta}}.
+
   }
 
   \code{malecns.dataset} is now of more than internal use as you can use it run your code

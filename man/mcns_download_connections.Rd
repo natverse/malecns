@@ -2,11 +2,18 @@
 % Please edit documentation in R/download.R
 \name{mcns_download_connections}
 \alias{mcns_download_connections}
+\alias{mcns_download_meta}
 \title{Download malecns data for faster or repeatable queries}
 \usage{
 mcns_download_connections(
   dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
   dir = NULL
+)
+
+mcns_download_meta(
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
+  dir = NULL,
+  refresh = FALSE
 )
 }
 \arguments{
@@ -15,6 +22,9 @@ the active dataset, see \code{\link{choose_mcns_dataset}}.}
 
 \item{dir}{Folder for the file. Defaults to a
 \code{rappdirs::\link[rappdirs]{user_data_dir}} for this package.}
+
+\item{refresh}{Whether to replace an existing copy with the latest metadata
+from neuprint.}
 }
 \value{
 The path to the file, invisibly. The \code{malecns.connections} or
@@ -25,6 +35,10 @@ The path to the file, invisibly. The \code{malecns.connections} or
   connection weights for a public malecns release (about 1 GB) and uses it in
   place of neuprint for connectivity queries. See
   \code{\link{mcns_cached_connections}} for details.
+
+  \code{mcns_download_meta} saves the metadata (types, sides, classes etc) for
+  every neuron in a public release. \code{\link{mcns_neuprint_meta}} then
+  uses this copy, so that queries are faster and always give the same answer.
 }
 \details{
 You only need to download each file once. In later sessions either
@@ -34,10 +48,24 @@ You only need to download each file once. In later sessions either
 
   An interrupted connection table download will carry on from where it
   stopped when you call the function again.
+
+  Metadata come from neuprint and take about a minute to fetch (10 MB on
+  disk). Annotations for a release can still be updated in neuprint. Your copy
+  will not change until you use \code{refresh=TRUE}, but calling
+  \code{mcns_download_meta} will tell you if there is something newer. Turning a
+  query such as \code{"/type:LC1.*"} into body ids still uses neuprint. So do
+  queries that the copy cannot answer: those for a different dataset, for
+  bodies that are not neurons, or with \code{roiInfo=TRUE} or other extra
+  arguments.
 }
 \examples{
 \dontrun{
 mcns_download_connections()
 mcns_connection_table('DNa02', partners = 'out')
+
+mcns_download_meta()
+mcns_neuprint_meta('/type:LC1.*')
+# when was this copy made?
+attr(readRDS(getOption("malecns.meta")), "downloaded")
 }
 }

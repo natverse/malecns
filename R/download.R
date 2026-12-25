@@ -5,6 +5,10 @@
 #'   place of neuprint for connectivity queries. See
 #'   \code{\link{mcns_cached_connections}} for details.
 #'
+#'   \code{mcns_download_meta} saves the metadata (types, sides, classes etc) for
+#'   every neuron in a public release. \code{\link{mcns_neuprint_meta}} then
+#'   uses this copy, so that queries are faster and always give the same answer.
+#'
 #' @details You only need to download each file once. In later sessions either
 #'   call the same function again, which will use the existing file, or set the
 #'   option shown in the message, for example in your \code{.Rprofile}. Set the
@@ -12,6 +16,15 @@
 #'
 #'   An interrupted connection table download will carry on from where it
 #'   stopped when you call the function again.
+#'
+#'   Metadata come from neuprint and take about a minute to fetch (10 MB on
+#'   disk). Annotations for a release can still be updated in neuprint. Your copy
+#'   will not change until you use \code{refresh=TRUE}, but calling
+#'   \code{mcns_download_meta} will tell you if there is something newer. Turning a
+#'   query such as \code{"/type:LC1.*"} into body ids still uses neuprint. So do
+#'   queries that the copy cannot answer: those for a different dataset, for
+#'   bodies that are not neurons, or with \code{roiInfo=TRUE} or other extra
+#'   arguments.
 #'
 #' @param dataset A public release such as \code{"male-cns:v1.0"}. Defaults to
 #'   the active dataset, see \code{\link{choose_mcns_dataset}}.
@@ -25,6 +38,11 @@
 #' \dontrun{
 #' mcns_download_connections()
 #' mcns_connection_table('DNa02', partners = 'out')
+#'
+#' mcns_download_meta()
+#' mcns_neuprint_meta('/type:LC1.*')
+#' # when was this copy made?
+#' attr(readRDS(getOption("malecns.meta")), "downloaded")
 #' }
 mcns_download_connections <- function(
     dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
@@ -37,6 +55,78 @@ mcns_download_connections <- function(
       "https://storage.googleapis.com/flyem-male-cns/%s/connectome-data/flat-connectome/%s",
       version, f), path)
   use_file("malecns.connections", path)
+}
+
+#' @param refresh Whether to replace an existing copy with the latest metadata
+#'   from neuprint.
+#' @rdname mcns_download_connections
+#' @export
+mcns_download_meta <- function(
+    dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
+    dir=NULL, refresh=FALSE) {
+  version=release_version(dataset)
+  path=file.path(mcns_data_dir(dir), sprintf("meta-male-cns-%s.rds", version))
+  conn=mcns_neuprint(dataset = dataset)
+  if(refresh || !file.exists(path)) {
+    message("Fetching metadata for all neurons in ", dataset)
+    meta=with_mcns(neuprint_meta_raw("where:exists(n.bodyId)", conn = conn,
+                                     cache = FALSE), dataset = dataset)
+    attr(meta, "dataset")=dataset
+    attr(meta, "downloaded")=Sys.time()
+    attr(meta, "last_mod")=neuprint_last_mod(conn)
+    tf=paste0(path, ".part")
+    saveRDS(meta, tf)
+    file.rename(tf, path)
+    rm(list=intersect(path, ls(meta_cache)), envir = meta_cache)
+  } else {
+    last_mod=try(neuprint_last_mod(conn), silent = TRUE)
+    if(is.character(last_mod) && !inherits(last_mod, "try-error") &&
+       !identical(last_mod, attr(cached_meta(path), "last_mod")))
+      message("Neuprint has been updated since this copy was made. ",
+              "Use refresh=TRUE to replace it.")
+  }
+  use_file("malecns.meta", path)
+}
+
+meta_cache <- new.env(parent = emptyenv())
+
+neuprint_last_mod <- function(conn) {
+  neuprintr::neuprint_datasets(conn)[[conn$dataset]][["last-mod"]]
+}
+
+# read each file once per session
+cached_meta <- function(path) {
+  if(is.null(meta_cache[[path]])) {
+    if(!file.exists(path))
+      stop("Cannot find metadata file: ", path,
+           "\nPlease check option malecns.meta or use mcns_download_meta()")
+    meta_cache[[path]]=readRDS(path)
+  }
+  meta_cache[[path]]
+}
+
+# The whole downloaded copy, or NULL if there isn't one for this dataset
+downloaded_meta_table <- function(conn) {
+  path=getOption("malecns.meta")
+  if(is.null(path)) return(NULL)
+  meta=cached_meta(path.expand(path))
+  if(identical(attr(meta, "dataset"), conn$dataset)) meta
+}
+
+# Metadata from the downloaded copy, or NULL if that cannot answer the query
+downloaded_meta <- function(ids, conn) {
+  meta=if(is.null(ids)) NULL else downloaded_meta_table(conn)
+  if(is.null(meta)) return(NULL)
+  ids=with_mcns(malevnc::manc_ids(ids, integer64 = TRUE, conn = conn))
+  rows=match(as.character(ids), meta$bodyid)
+  if(anyNA(rows)) return(NULL)
+  res=meta[rows, , drop=FALSE]
+  rownames(res)=NULL
+  # neuprint gives missing locations as "" unless the whole column is empty
+  for(col in grep("Location$", colnames(res), value = TRUE))
+    if(all(res[[col]] %in% c("", NA))) res[[col]]=NA
+  for(a in c("dataset", "downloaded", "last_mod")) attr(res, a)=NULL
+  res
 }
 
 # "v1.0" for "male-cns:v1.0"; an error for anything but a release

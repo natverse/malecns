@@ -22,6 +22,7 @@ reference:
   - '`mcns_connection_fun`'
   - '`mcns_cached_connections`'
   - '`mcns_download_connections`'
+  - '`mcns_download_meta`'
   - '`mcns_cosine_plot`'
   - '`mcns_predict_group`'
   - '`mcns_predict_type`'
