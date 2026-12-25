@@ -1,0 +1,148 @@
+#' Lazy access to malecns synapses
+#'
+#' @description Returns a lazy \pkg{dbplyr} table with one row per synapse for
+#'   use with \pkg{dplyr} verbs. Nothing is read until you
+#'   \code{dplyr::\link[dplyr]{collect}} the result.
+#'
+#' @details This needs a local table of synapses as well as the \pkg{duckdb} and
+#'   \pkg{dbplyr} packages. The \code{malecns.synapses} option records the
+#'   location of the table. The table is made by \code{data-raw/synapse-table.R}
+#'   in the package source.
+#'
+#'   As for \code{\link{mcns_connection_table}}, by default both partners must
+#'   be neurons, so counting synapses gives the same weights. Many output
+#'   synapses are onto small fragments (70\% for one of the DNa02 neurons).
+#'   \code{all_segments=TRUE} includes them, but needs a second table (ending in
+#'   \code{-fragments.parquet}, in the same folder) that is not yet available for
+#'   download.
+#'
+#'   The table is sorted by \code{body_pre}, so choosing a few presynaptic
+#'   neurons is fastest. Positions are packed in the file and calculated when
+#'   needed, but you can filter on them just like any other column.
+#'
+#' @param details Whether to add positions and confidence scores.
+#' @param all_segments Whether to include synapses with fragments as well as
+#'   those between neurons, as in
+#'   \code{neuprintr::\link[neuprintr]{neuprint_connection_table}}.
+#' @param path Path to the table of synapses between neurons.
+#' @param dataset The dataset that the table must contain. Defaults to the
+#'   active dataset, see \code{\link{choose_mcns_dataset}}.
+#'
+#' @return A lazy \code{tbl}. Column names are the same as in the tables from
+#'   \url{https://male-cns.janelia.org/download/}:
+#'   \itemize{
+#'   \item \code{body_pre,body_post} body ids
+#'   \item \code{primary_post} neuropil containing the postsynaptic site
+#'   }
+#'   and with \code{details=TRUE}:
+#'   \itemize{
+#'   \item \code{x_pre,y_pre,z_pre} position of the T-bar in 8 nm voxels
+#'   \item \code{x_post,y_post,z_post} position of the postsynaptic site in
+#'     8 nm voxels
+#'   \item \code{conf_pre,conf_post} confidence scores
+#'   }
+#' @seealso \code{\link{mcns_connection_table}}
+#' @export
+#' @examples
+#' \dontrun{
+#' library(dplyr)
+#' options(malecns.synapses="path/to/syn-partners-male-cns-v1.0-minconf-0.5-neurons.parquet")
+#' # outputs of DNa02 by neuropil
+#' dna02 <- mcns_ids("DNa02")
+#' mcns_synapse_data() %>%
+#'   filter(body_pre %in% dna02) %>%
+#'   count(primary_post, sort = TRUE) %>%
+#'   collect()
+#'
+#' # weights are the same as mcns_connection_table(dna02, partners = "outputs")
+#' mcns_synapse_data() %>%
+#'   filter(body_pre %in% dna02) %>%
+#'   count(body_pre, body_post, name = "weight", sort = TRUE) %>%
+#'   collect()
+#' # total number of outputs including those onto fragments
+#' mcns_synapse_data(all_segments = TRUE) %>%
+#'   filter(body_pre %in% dna02) %>%
+#'   count(body_pre) %>%
+#'   collect()
+#'
+#' # connection strengths for all T-bars inside a cuboid
+#' mcns_synapse_data(details = TRUE) %>%
+#'   filter(between(x_pre, 40000, 42000), between(y_pre, 30000, 32000),
+#'          between(z_pre, 20000, 22000)) %>%
+#'   count(body_pre, body_post, name = "weight", sort = TRUE) %>%
+#'   collect()
+#' }
+mcns_synapse_data <- function(details=FALSE, all_segments=FALSE,
+                              path=getOption("malecns.synapses"),
+                              dataset=getOption("malecns.dataset",
+                                                default = "male-cns:v1.0")) {
+  if(is.null(path))
+    stop("Please set option malecns.synapses to the location of the synapse ",
+         "table.\nSee ?mcns_synapse_data for details.")
+  path=path.expand(path)
+  if(isTRUE(all_segments)) {
+    if(!grepl("-neurons\\.parquet$", path))
+      stop("all_segments=TRUE needs a file name ending in -neurons.parquet so ",
+           "that the matching -fragments.parquet file can be found")
+    path=c(path, sub("-neurons\\.parquet$", "-fragments.parquet", path))
+  }
+  if(!file.exists(path[1]))
+    stop("Cannot find synapse table: ", path[1])
+  if(!all(file.exists(path)))
+    stop("all_segments=TRUE needs a second table that is not yet available for ",
+         "download.\nCannot find: ", path[2])
+  con=synapse_con()
+  for(p in path) {
+    found=synapse_table_dataset(con, p)
+    if(!identical(found, dataset))
+      stop("The synapse table is for `", found, "` but you asked for `",
+           dataset, "`.\nSee ?choose_mcns_dataset")
+  }
+  dplyr::tbl(con, dplyr::sql(synapse_table_sql(path, details = details)))
+}
+
+.synapses <- new.env(parent = emptyenv())
+
+# One in-memory duckdb connection per session. The parquet file is read by path.
+# Body ids and packed positions are all < 2^53 so numeric is safe.
+synapse_con <- function() {
+  for(pkg in c("duckdb", "DBI", "dbplyr")) check_package_available(pkg)
+  con=.synapses$con
+  if(is.null(con) || !DBI::dbIsValid(con)) {
+    # avoids a message about storing extensions in the home directory
+    drv=if("shared_home" %in% names(formals(duckdb::duckdb)))
+      duckdb::duckdb(shared_home = FALSE) else duckdb::duckdb()
+    con=DBI::dbConnect(drv, bigint = "numeric")
+    .synapses$con=con
+    reg.finalizer(.synapses, function(e) {
+      if(DBI::dbIsValid(e$con)) DBI::dbDisconnect(e$con, shutdown = TRUE)
+    }, onexit = TRUE)
+  }
+  con
+}
+
+# How to unpack the positions in the synapse table
+synapse_xyz_sql <- c(
+  "(xyz_pre & 131071)::INT AS x_pre",
+  "((xyz_pre >> 17) & 131071)::INT AS y_pre",
+  "(xyz_pre >> 34)::INT AS z_pre",
+  "x_pre + dx AS x_post",
+  "y_pre + dy AS y_post",
+  "z_pre + dz AS z_post")
+
+synapse_table_sql <- function(path, details=TRUE) {
+  cols=c("body_pre", "body_post", "primary_post",
+         if(details) c(synapse_xyz_sql, "conf_pre", "conf_post"))
+  files=paste0("'", gsub("'", "''", path), "'", collapse = ", ")
+  sprintf("SELECT %s FROM read_parquet([%s])", paste(cols, collapse = ", "),
+          files)
+}
+
+synapse_table_dataset <- function(con, path) {
+  info=DBI::dbGetQuery(con, sprintf(
+    "SELECT decode(value) AS value FROM parquet_kv_metadata('%s')
+     WHERE decode(key) = 'dataset'", gsub("'", "''", path)))
+  if(nrow(info)!=1)
+    stop("This is not a synapse table made for malecns: ", path)
+  info$value
+}

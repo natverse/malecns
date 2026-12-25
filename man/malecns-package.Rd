@@ -25,6 +25,9 @@ Provides access to the latest 'Janelia FlyEM' datasets by providing a thin wrapp
   metadata, to be used in place of neuprint. See
   \code{\link{mcns_download_meta}}.
 
+  \item \code{malecns.synapses} Optional path to a table of synapses between
+  neurons. See \code{\link{mcns_synapse_data}}.
+
   }
 
   \code{malecns.dataset} is now of more than internal use as you can use it run your code
