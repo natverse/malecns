@@ -15,6 +15,21 @@ test_that("choose_mcns v1.0 returns expected hardcoded options", {
   expect_equal(ops$malevnc.server, "https://emdata-mcns.janelia.org")
 })
 
+test_that("v1.0.1 can be used without clio", {
+  local_mocked_bindings(
+    choose_flyem_dataset = function(...) stop("clio was used"),
+    .package = "malevnc")
+  ops <- choose_mcns("male-cns:v1.0.1", set = FALSE)
+  expect_equal(ops$malevnc.neuprint_dataset, "male-cns:v1.0.1")
+  v1 <- choose_mcns("male-cns:v1.0", set = FALSE)
+  same <- c("malevnc.neuprint", "malevnc.rootnode", "malevnc.server")
+  expect_equal(ops[same], v1[same])
+  expect_equal(
+    suppressMessages(with_mcns(getOption("malecns.dataset"),
+                               dataset = "male-cns:v1.0.1")),
+    "male-cns:v1.0.1")
+})
+
 test_that("can pull body annotations from v1.0 dataset", {
   skip_if_not(has_clio(), "Clio auth is not available")
   res <- with_mcns(
