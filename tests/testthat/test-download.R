@@ -25,12 +25,31 @@ test_that("download_file only leaves complete files", {
   src <- file.path(td, "src.txt")
   writeLines("abc", src)
   out <- file.path(td, "out.txt")
-  suppressMessages(download_file(paste0("file://", src), out))
+  # there are no headers, so no checksum, for a local file
+  expect_warning(suppressMessages(
+    download_file(paste0("file://", src), out)), "no checksum")
   expect_equal(readLines(out), "abc")
   expect_error(suppressMessages(
     download_file(paste0("file://", src, "missing"), paste0(out, "2"))),
     "Download failed")
   expect_false(file.exists(paste0(out, "2")))
+})
+
+test_that("downloads are checked by md5 or crc32c", {
+  tf <- tempfile()
+  on.exit(unlink(tf))
+  writeBin(charToRaw("123456789"), tf)
+  md5 <- "x-goog-hash: md5=JfnnlDI7RTiF9RgfG2JNCw=="
+  crc <- "x-goog-hash: crc32c=4waSgw=="
+  bad <- "x-goog-hash: crc32c=AAAAAA=="
+  expect_true(check_download(tf, c("HTTP/2 200", crc)))
+  expect_false(check_download(tf, bad))
+  # md5 is preferred
+  expect_true(check_download(tf, c(bad, md5)))
+  expect_true(check_download(tf, "X-Goog-Hash: crc32c=AAAAAA==,md5=JfnnlDI7RTiF9RgfG2JNCw=="))
+  expect_false(check_download(tf, c(crc, "x-goog-hash: md5=AAAAAAAAAAAAAAAAAAAAAA==")))
+  expect_warning(ok <- check_download(tf, "etag: \"abc-24\""), "no checksum")
+  expect_true(ok)
 })
 
 test_that("downloaded metadata can replace neuprint", {

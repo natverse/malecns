@@ -168,13 +168,28 @@ download_file <- function(url, path) {
          else paste0(" (status ", res$status_code, ")"),
          ". Please try again to continue it.")
   }
-  # Google storage gives the md5 of the file as its etag
-  etag=curl::parse_headers_list(unlist(res$headers))[["etag"]]
-  md5=stringr::str_match(if(is.null(etag)) "" else etag, "^\"([0-9a-f]{32})\"$")[,2]
-  if(!is.na(md5) && !identical(unname(tools::md5sum(part)), md5)) {
+  if(!check_download(part, res$headers[[1]])) {
     unlink(part)
     stop("The downloaded file is damaged. Please try again.")
   }
   file.rename(part, path)
   invisible(path)
+}
+
+# Compare a file with the checksums that Google storage gives in its headers.
+# Files uploaded in several parts only have a CRC32C.
+check_download <- function(path, headers) {
+  sums=stringr::str_match_all(
+    paste(grep("^x-goog-hash:", headers, ignore.case = TRUE, value = TRUE),
+          collapse = " "),
+    "(md5|crc32c)=([A-Za-z0-9+/]+=*)")[[1]]
+  algo=intersect(c("md5", "crc32c"), sums[,2])[1]
+  if(is.na(algo)) {
+    warning("The server gave no checksum for ", basename(path),
+            " so the download could not be checked.", call. = FALSE)
+    return(TRUE)
+  }
+  expected=jsonlite::base64_dec(sums[match(algo, sums[,2]), 3])
+  identical(digest::digest(path, algo = algo, file = TRUE),
+            paste(format(expected), collapse = ""))
 }
