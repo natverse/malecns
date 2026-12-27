@@ -4,6 +4,8 @@
 * The `malecns.connections` option can also be the path to a connection table downloaded from <https://male-cns.janelia.org/download/>, or a folder with tables for more than one release. Results are the same as from neuprint, but large queries are much faster. See `mcns_cached_connections()`.
 * New `mcns_download_connections()` downloads the connection table for a public release and starts using it.
 * New `mcns_download_meta()` keeps a local copy of the metadata for all neurons in a public release. `mcns_neuprint_meta()` then uses it, giving faster queries whose results only change when you refresh the copy. Partner names and types from a downloaded connection table use the same copy. You will be warned if neuprint has something newer, which is checked at most once an hour.
+* `mcns_neuprint_meta()` and `mcns_connection_table()` use these local files, with a warning, when neuprint cannot be reached.
+* `male-cns:v1.0.1` can now be used without Clio authentication, e.g. `choose_mcns_dataset("male-cns:v1.0.1")`. It has updated metadata but the same segmentation as `male-cns:v1.0`, which is still the default.
 
 # malecns 0.4.2
 
