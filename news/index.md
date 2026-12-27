@@ -36,6 +36,14 @@
   e.g. `choose_mcns_dataset("male-cns:v1.0.1")`. It has updated metadata
   but the same segmentation as `male-cns:v1.0`, which is still the
   default.
+- New
+  [`mcns_synapse_data()`](https://natverse.org/malecns/reference/mcns_synapse_data.md)
+  gives access to every synapse between neurons as a lazy table for use
+  with dplyr. This needs a local copy of the synapse table, which you
+  can get with
+  [`mcns_download_synapses()`](https://natverse.org/malecns/reference/mcns_download_connections.md).
+  [`mcns_synapses_in_mesh()`](https://natverse.org/malecns/reference/mcns_synapses_in_mesh.md)
+  finds the synapses inside a mesh.
 
 ## malecns 0.4.2
 

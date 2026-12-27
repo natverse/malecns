@@ -5,7 +5,7 @@ thin wrapper around the 'malevnc' package.
 
 ## Package Options
 
-There are three package options:
+There are four package options:
 
 - `malecns.dataset` This is to used to keep track of the active malecns
   dataset.
@@ -21,6 +21,10 @@ There are three package options:
   metadata, or a folder of copies for different releases, to be used in
   place of neuprint. See
   [`mcns_download_meta`](https://natverse.org/malecns/reference/mcns_download_connections.md).
+
+- `malecns.synapses` Optional path to a table of synapses between
+  neurons, or a folder of tables for different releases. See
+  [`mcns_synapse_data`](https://natverse.org/malecns/reference/mcns_synapse_data.md).
 
 `malecns.dataset` is now of more than internal use as you can use it run
 your code against the default public snapshot or the private production

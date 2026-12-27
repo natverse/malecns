@@ -204,8 +204,13 @@ options(malevnc.dvid_user="<surname><firstinitial>")
 - [`mcns_cached_connections()`](https://natverse.org/malecns/reference/mcns_cached_connections.md)
   : Read connectivity from a downloaded table
 - [`mcns_download_connections()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
+  [`mcns_download_synapses()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
   [`mcns_download_meta()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
   : Download malecns data for faster or repeatable queries
+- [`mcns_synapse_data()`](https://natverse.org/malecns/reference/mcns_synapse_data.md)
+  : Lazy access to malecns synapses
+- [`mcns_synapses_in_mesh()`](https://natverse.org/malecns/reference/mcns_synapses_in_mesh.md)
+  : Find synapses inside a mesh
 - [`mcns_cosine_plot()`](https://natverse.org/malecns/reference/mcns_cosine_plot.md)
   : Cosine plot
 - [`mcns_predict_group()`](https://natverse.org/malecns/reference/mcns_predict_group.md)

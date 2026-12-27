@@ -42,6 +42,7 @@
 <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> and <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> use these local files, with a warning, when neuprint cannot be reached.</li>
 <li>
 <code>male-cns:v1.0.1</code> can now be used without Clio authentication, e.g. <code>choose_mcns_dataset("male-cns:v1.0.1")</code>. It has updated metadata but the same segmentation as <code>male-cns:v1.0</code>, which is still the default.</li>
+<li>New <code><a href="../reference/mcns_synapse_data.html">mcns_synapse_data()</a></code> gives access to every synapse between neurons as a lazy table for use with dplyr. This needs a local copy of the synapse table, which you can get with <code><a href="../reference/mcns_download_connections.html">mcns_download_synapses()</a></code>. <code><a href="../reference/mcns_synapses_in_mesh.html">mcns_synapses_in_mesh()</a></code> finds the synapses inside a mesh.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.2" id="malecns-042">malecns 0.4.2<a class="anchor" aria-label="anchor" href="#malecns-042"></a></h2>

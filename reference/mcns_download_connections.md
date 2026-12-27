@@ -12,12 +12,22 @@ every neuron in a public release.
 then uses this copy, so that queries are faster and always give the same
 answer.
 
+`mcns_download_synapses` downloads a table of every synapse between
+neurons in a public release (1.3 GB for `male-cns:v1.0`) for use with
+[`mcns_synapse_data`](https://natverse.org/malecns/reference/mcns_synapse_data.md).
+
 ## Usage
 
 ``` r
 mcns_download_connections(
   dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
   dir = NULL
+)
+
+mcns_download_synapses(
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
+  dir = NULL,
+  refresh = FALSE
 )
 
 mcns_download_meta(
@@ -43,13 +53,13 @@ mcns_download_meta(
 
 - refresh:
 
-  Whether to replace an existing copy with the latest metadata from
-  neuprint.
+  Whether to replace an existing copy with the latest version.
 
 ## Value
 
-The path to the file, invisibly. The `malecns.connections` or
-`malecns.meta` option is set to the folder for the current session.
+The path to the file, invisibly. The `malecns.connections`,
+`malecns.meta` or `malecns.synapses` option is set to the folder for the
+current session.
 
 ## Details
 
@@ -61,12 +71,16 @@ release and the right one will be used for the active dataset. It can
 also be the path to a single file. Set the option to `NULL` to go back
 to neuprint.
 
-Connections are the same for `male-cns:v1.0` and `male-cns:v1.0.1`, so
-you only need the table for one of them. The metadata are different, so
-a copy is only used for the exact version that it came from.
+Connections and synapses are the same for `male-cns:v1.0` and
+`male-cns:v1.0.1`, so you only need the tables for one of them. The
+metadata are different, so a copy is only used for the exact version
+that it came from.
 
-An interrupted connection table download will carry on from where it
-stopped when you call the function again.
+An interrupted connection or synapse table download will carry on from
+where it stopped when you call the function again.
+`mcns_download_synapses` will tell you if there is a newer version of
+the table (based on its size and date) but only replaces your copy when
+you use `refresh=TRUE`.
 
 Metadata come from neuprint and take about a minute to fetch (10 MB on
 disk). Annotations for a release can still be updated in neuprint. Your
@@ -94,5 +108,8 @@ f=mcns_download_meta()
 mcns_neuprint_meta('/type:LC1.*')
 # when was this copy made?
 attr(readRDS(f), "downloaded")
+
+mcns_download_synapses()
+mcns_synapse_data()
 } # }
 ```

@@ -172,6 +172,6 @@ mcns_connection_fun()
 #>   d=neuprint_fix_column_types(d, conn=conn, dataset=dataset)
 #>   if(summary) summarise_partnerdf(d) else d
 #> }
-#> <bytecode: 0x55b403598a00>
+#> <bytecode: 0x55b54b781dc8>
 #> <environment: namespace:neuprintr>
 ```
