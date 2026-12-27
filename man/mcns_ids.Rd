@@ -33,7 +33,8 @@ numeric vector (the default is character for safety).}
 \code{\link[neuprintr]{neuprint_get_meta}}}
 
 \item{dataset}{The name of the dataset, e.g. \code{male-cns:v1.0},
-\code{male-cns:v0.9}, or \code{CNS}.}
+\code{male-cns:v1.0.1}, or \code{CNS}. A third number in the version means
+that the metadata have been updated, but the segmentation has not changed.}
 }
 \value{
 A vector of numeric ids with mode determined by \code{as_character}

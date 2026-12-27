@@ -13,7 +13,8 @@
 #' @param expr An expression involving malecns/malevnc functions to evaluate
 #'   with the specified autosegmentation. .
 #' @param dataset The name of the dataset, e.g. \code{male-cns:v1.0},
-#'   \code{male-cns:v0.9}, or \code{CNS}.
+#'   \code{male-cns:v1.0.1}, or \code{CNS}. A third number in the version means
+#'   that the metadata have been updated, but the segmentation has not changed.
 #' @family malecns-package
 #' @export
 #' @examples
@@ -34,6 +35,9 @@ with_mcns <- function(expr, dataset=getOption("malecns.dataset",
   on.exit(options(oldop2), add = T)
   force(expr)
 }
+
+# releases that can be used without clio authentication
+public_releases <- c("male-cns:v0.9", "male-cns:v1.0", "male-cns:v1.0.1")
 
 #' Switch the default dataset for \code{mcns_*} functions
 #'
@@ -61,7 +65,7 @@ choose_mcns_dataset <- function(dataset='male-cns:v1.0') {
   }
 
   # this will check that this is a sensible value and error if not
-  if(!dataset %in% c('male-cns:v0.9', 'male-cns:v1.0'))
+  if(!dataset %in% public_releases)
     malevnc::choose_flyem_dataset(dataset, set=F)
 
   old_dataset=getOption("malecns.dataset", default = 'CNS')
@@ -84,7 +88,7 @@ choose_mcns <- function(dataset=getOption("malecns.dataset", default = 'male-cns
 
   # Public snapshots stay on the public mcns server and can be set up without
   # any clio auth -- keep the manual path.
-  if(dataset %in% c('male-cns:v0.9','male-cns:v1.0') && !isTRUE(use_clio)) {
+  if(dataset %in% public_releases && !isTRUE(use_clio)) {
     ops=list(
       malevnc.dataset=dataset,
       malevnc.neuprint='https://neuprint.janelia.org',
