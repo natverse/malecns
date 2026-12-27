@@ -5,17 +5,29 @@ thin wrapper around the 'malevnc' package.
 
 ## Package Options
 
-There is just one package option:
+There are three package options:
 
 - `malecns.dataset` This is to used to keep track of the active malecns
   dataset.
 
-This is now of more than internal use as you can use it run your code
-against the default public snapshot or the private production dataset.
-There are essentially three main ways to do this, from safest/least
-intrusive to most intrusive. I recommend using option 1 for one-off
-queries and option 2 if you want to run a series of commands within a
-script.
+- `malecns.connections` Optional path to a downloaded connection table,
+  or a folder of tables for different releases, to be used in place of
+  neuprint. See
+  [`mcns_cached_connections`](https://natverse.org/malecns/reference/mcns_cached_connections.md).
+  It can also be a function. See
+  [`mcns_connection_fun`](https://natverse.org/malecns/reference/mcns_connection_fun.md).
+
+- `malecns.meta` Optional path to a downloaded copy of the neuron
+  metadata, or a folder of copies for different releases, to be used in
+  place of neuprint. See
+  [`mcns_download_meta`](https://natverse.org/malecns/reference/mcns_download_connections.md).
+
+`malecns.dataset` is now of more than internal use as you can use it run
+your code against the default public snapshot or the private production
+dataset. There are essentially three main ways to do this, from
+safest/least intrusive to most intrusive. I recommend using option 1 for
+one-off queries and option 2 if you want to run a series of commands
+within a script.
 
 1.  Use
     [`with_mcns`](https://natverse.org/malecns/reference/with_mcns.md)`(dataset="<name of dataset>")`

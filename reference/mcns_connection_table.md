@@ -13,7 +13,7 @@ mcns_connection_table(
   threshold = 1L,
   roi = NULL,
   by.roi = FALSE,
-  conn = mcns_neuprint(),
+  conn = NULL,
   ...
 )
 ```
@@ -63,8 +63,10 @@ mcns_connection_table(
   Optional, a
   [`neuprint_connection`](https://natverse.org/neuprintr/reference/neuprint_login.html)
   object, which also specifies the neuPrint server. Defaults to
-  [`manc_neuprint()`](https://natverse.org/malevnc/reference/manc_neuprint.html)
-  to ensure that query is against the VNC dataset.
+  [`mcns_neuprint()`](https://natverse.org/malecns/reference/mcns_neuprint.md).
+  If neuprint cannot be reached, local files will be used where possible
+  (see
+  [`mcns_download_meta`](https://natverse.org/malecns/reference/mcns_download_connections.md)).
 
 - ...:
 

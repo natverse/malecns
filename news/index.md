@@ -2,6 +2,41 @@
 
 ## malecns (development version)
 
+- New `malecns.connections` option lets another package supply the
+  connectivity used by
+  [`mcns_connection_table()`](https://natverse.org/malecns/reference/mcns_connection_table.md)
+  and
+  [`mcns_cosine_plot()`](https://natverse.org/malecns/reference/mcns_cosine_plot.md).
+  The default is unchanged. See
+  [`mcns_connection_fun()`](https://natverse.org/malecns/reference/mcns_connection_fun.md).
+- The `malecns.connections` option can also be the path to a connection
+  table downloaded from <https://male-cns.janelia.org/download/>, or a
+  folder with tables for more than one release. Results are the same as
+  from neuprint, but large queries are much faster. See
+  [`mcns_cached_connections()`](https://natverse.org/malecns/reference/mcns_cached_connections.md).
+- New
+  [`mcns_download_connections()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
+  downloads the connection table for a public release and starts using
+  it.
+- New
+  [`mcns_download_meta()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
+  keeps a local copy of the metadata for all neurons in a public
+  release.
+  [`mcns_neuprint_meta()`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
+  then uses it, giving faster queries whose results only change when you
+  refresh the copy. Partner names and types from a downloaded connection
+  table use the same copy. You will be warned if neuprint has something
+  newer, which is checked at most once an hour.
+- [`mcns_neuprint_meta()`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
+  and
+  [`mcns_connection_table()`](https://natverse.org/malecns/reference/mcns_connection_table.md)
+  use these local files, with a warning, when neuprint cannot be
+  reached.
+- `male-cns:v1.0.1` can now be used without Clio authentication,
+  e.g. `choose_mcns_dataset("male-cns:v1.0.1")`. It has updated metadata
+  but the same segmentation as `male-cns:v1.0`, which is still the
+  default.
+
 ## malecns 0.4.2
 
 - Default dataset is now `male-cns:v1.0`, the public release (previously

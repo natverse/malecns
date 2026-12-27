@@ -48,8 +48,9 @@ mcns_ids(
 
 - dataset:
 
-  The name of the dataset, e.g. `male-cns:v1.0`, `male-cns:v0.9`, or
-  `CNS`.
+  The name of the dataset, e.g. `male-cns:v1.0`, `male-cns:v1.0.1`, or
+  `CNS`. A third number in the version means that the metadata have been
+  updated, but the segmentation has not changed.
 
 ## Value
 
@@ -75,6 +76,9 @@ dns=mcns_ids("/type:DN.+")
 # note that each field of the neuron must prefixed with "n."
 bigneurons_nosuperclass <-
 mcns_ids("where:NOT exists(n.superclass) AND n.synweight>5000")
+#> Warning: Translating `exists(n.property)` to `n.property IS NOT NULL` in cypher query.
+#> Please update your code as recent Neo4j versions no longer support exists().
+#> This warning is displayed at most once an hour.
 
 bignogroupids <-
 mcns_ids("where:NOT exists(n.group) AND n.synweight>5000 AND n.superclass CONTAINS 'neuron'")

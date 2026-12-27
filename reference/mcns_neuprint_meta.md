@@ -7,7 +7,7 @@ Fetch neuprint metadata for malecns neurons
 ``` r
 mcns_neuprint_meta(
   ids = NULL,
-  conn = mcns_neuprint(),
+  conn = NULL,
   roiInfo = FALSE,
   simplify.xyz = TRUE,
   cache = NA,
@@ -26,8 +26,10 @@ mcns_neuprint_meta(
   Optional, a
   [`neuprint_connection`](https://natverse.org/neuprintr/reference/neuprint_login.html)
   object, which also specifies the neuPrint server. Defaults to
-  [`manc_neuprint()`](https://natverse.org/malevnc/reference/manc_neuprint.html)
-  to ensure that query is against the VNC dataset.
+  [`mcns_neuprint()`](https://natverse.org/malecns/reference/mcns_neuprint.md).
+  If neuprint cannot be reached, local files will be used where possible
+  (see
+  [`mcns_download_meta`](https://natverse.org/malecns/reference/mcns_download_connections.md)).
 
 - roiInfo:
 
@@ -64,6 +66,11 @@ in contrast to
 we leave bodyids as numeric (doubles) since flyem now guarantee them to
 be less than 2^53 i.e. within the range in which doubles can exactly
 represent numeric ids.
+
+Repeated queries for a public release are remembered for up to 24 hours
+within an R session. To keep a copy of the metadata between sessions,
+see
+[`mcns_download_meta`](https://natverse.org/malecns/reference/mcns_download_connections.md).
 
 ## See also
 

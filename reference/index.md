@@ -38,6 +38,13 @@
   : Fetch neuprint metadata for malecns neurons
 - [`mcns_connection_table()`](https://natverse.org/malecns/reference/mcns_connection_table.md)
   : Connectivity query for CNS neurons
+- [`mcns_connection_fun()`](https://natverse.org/malecns/reference/mcns_connection_fun.md)
+  : Get the function used to read connectivity
+- [`mcns_cached_connections()`](https://natverse.org/malecns/reference/mcns_cached_connections.md)
+  : Read connectivity from a downloaded table
+- [`mcns_download_connections()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
+  [`mcns_download_meta()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
+  : Download malecns data for faster or repeatable queries
 - [`mcns_cosine_plot()`](https://natverse.org/malecns/reference/mcns_cosine_plot.md)
   : Cosine plot
 - [`mcns_predict_group()`](https://natverse.org/malecns/reference/mcns_predict_group.md)

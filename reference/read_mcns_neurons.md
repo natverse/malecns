@@ -58,16 +58,16 @@ Other neurons:
 n30102=read_mcns_neurons(30102)
 # neuronlist
 n30102
-#> 'neuronlist' containing 1 'neuprintneuron' object and 'data.frame' with 51 vars [165.9 kB]
+#> 'neuronlist' containing 1 'neuprintneuron' object and 'data.frame' with 51 vars [754.9 kB]
 boundingbox(n30102)
 #>        [,1]   [,2]   [,3]
-#> [1,] 168448  92160 197632
-#> [2,] 279552 169984 274432
+#> [1,] 167968  92448 197856
+#> [2,] 279520 170080 274848
 #> attr(,"class")
 #> [1] "boundingbox"
 # neuron
 n30102[[1]]
-#> 'neuron' with 2154 vertices in 1 tree and additional classes 'neuprintneuron', 'catmaidneuron'
+#> 'neuron' with 10511 vertices in 1 tree and additional classes 'neuprintneuron', 'catmaidneuron'
 if (FALSE) { # \dontrun{
 nclear3d()
 plot3d(malecns.surf, alpha=.1)
