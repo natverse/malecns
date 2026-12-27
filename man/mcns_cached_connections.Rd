@@ -43,9 +43,10 @@ The file to download is
   or \code{by.roi} (the table does not say where connections are) or have
   other arguments such as \code{all_segments}.
 
-  A connection to neuprint is still needed for ids and metadata. The table
-  also contains many small fragments, which are dropped by fetching the list
-  of neurons from neuprint once per session.
+  Neuprint is still needed for ids and metadata, unless you also have a copy
+  of the metadata (see \code{\link{mcns_download_meta}}). The table also
+  contains many small fragments, which are dropped using the list of neurons
+  from that copy or else from neuprint, once per session.
 
   Files with names ending \code{traced-only} or \code{significant-only} are
   half the size and will work, but omit partners with a lower tracing status

@@ -36,6 +36,9 @@
 #'   dataset, for bodies that are not neurons, or with \code{roiInfo=TRUE} or
 #'   other extra arguments.
 #'
+#'   If neuprint cannot be reached, queries for numeric body ids use your local
+#'   files with a warning. You need both files for connectivity queries.
+#'
 #' @param dataset A public release such as \code{"male-cns:v1.0"}. Defaults to
 #'   the active dataset, see \code{\link{choose_mcns_dataset}}.
 #' @param dir Folder for the file. Defaults to a
@@ -96,7 +99,7 @@ mcns_download_meta <- function(
   } else {
     # always check when this function is called
     server_checks[[dataset]]=NULL
-    check_meta_age(cached_meta(path), mcns_neuprint(dataset = dataset))
+    check_meta_age(cached_meta(path), neuprint_or_local(dataset, local = TRUE))
   }
   use_file("malecns.meta", path)
 }
@@ -115,6 +118,7 @@ server_checks <- new.env(parent = emptyenv())
 
 # Time of the last update in neuprint, remembered for an hour. NULL if unknown.
 recent_last_mod <- function(conn) {
+  if(is_offline(conn)) return(NULL)
   ds=conn$dataset
   checked=as.list(server_checks[[ds]])
   if(!within_hour(checked$time)) {
@@ -142,6 +146,36 @@ check_meta_age <- function(meta, conn) {
   server_checks[[ds]]$warned=last_mod
   warning("Neuprint has newer metadata for `", ds, "` than your local copy.\n",
           "Use mcns_download_meta(refresh=TRUE) to update it.", call. = FALSE)
+}
+
+# Log in to neuprint. If that fails but there are local metadata for this
+# dataset, warn and return an object that only has the name of the dataset.
+neuprint_or_local <- function(dataset=NULL, local=NULL) {
+  if(is.null(dataset))
+    dataset=tolower(getOption("malecns.dataset", default = "male-cns:v1.0"))
+  tryCatch(mcns_neuprint(dataset = dataset), error = function(e) {
+    if(is.null(local)) local=!is.null(local_meta_path(dataset))
+    if(!local) stop(e)
+    # one warning an hour is enough
+    if(!within_hour(offline_warnings[[dataset]])) {
+      offline_warnings[[dataset]]=Sys.time()
+      warning("Unable to connect to neuprint, so using local files for `",
+              dataset, "`.\n", conditionMessage(e), call. = FALSE)
+    }
+    structure(list(dataset=dataset, error=conditionMessage(e)),
+              class="mcns_offline")
+  })
+}
+
+offline_warnings <- new.env(parent = emptyenv())
+
+is_offline <- function(conn) inherits(conn, "mcns_offline")
+
+# For queries that local files cannot answer
+check_online <- function(conn) {
+  if(is_offline(conn))
+    stop("Local files cannot answer this query and neuprint is not available.\n",
+         conn$error, call. = FALSE)
 }
 
 # read each file once per session
@@ -177,10 +211,15 @@ downloaded_meta_table <- function(conn) {
   meta
 }
 
+# TRUE for e.g. "/type:LC1.*", which only neuprint can turn into ids
+is_query <- function(ids)
+  is.character(ids) && length(ids)==1 && !grepl("^[0-9]+$", ids)
+
 # Metadata from the downloaded copy, or NULL if that cannot answer the query
 downloaded_meta <- function(ids, conn) {
   meta=if(is.null(ids)) NULL else downloaded_meta_table(conn)
   if(is.null(meta)) return(NULL)
+  if(is_query(ids)) check_online(conn)
   ids=with_mcns(malevnc::manc_ids(ids, integer64 = TRUE, conn = conn))
   rows=match(as.character(ids), meta$bodyid)
   if(anyNA(rows)) return(NULL)

@@ -6,7 +6,7 @@
 \usage{
 mcns_neuprint_meta(
   ids = NULL,
-  conn = mcns_neuprint(),
+  conn = NULL,
   roiInfo = FALSE,
   simplify.xyz = TRUE,
   cache = NA,
@@ -18,8 +18,8 @@ mcns_neuprint_meta(
 
 \item{conn}{Optional, a \code{\link[neuprintr]{neuprint_connection}} object,
 which also specifies the neuPrint server. Defaults to
-\code{\link[malevnc]{manc_neuprint}()} to ensure that query is against the
-VNC dataset.}
+\code{\link{mcns_neuprint}()}. If neuprint cannot be reached, local files
+will be used where possible (see \code{\link{mcns_download_meta}}).}
 
 \item{roiInfo}{whether to include the \code{roiInfo} field detailing synapse
 numbers in different locations. This is omitted by default as it is

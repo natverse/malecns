@@ -61,9 +61,10 @@ neurons_cache <- new.env(parent = emptyenv())
 #'   or \code{by.roi} (the table does not say where connections are) or have
 #'   other arguments such as \code{all_segments}.
 #'
-#'   A connection to neuprint is still needed for ids and metadata. The table
-#'   also contains many small fragments, which are dropped by fetching the list
-#'   of neurons from neuprint once per session.
+#'   Neuprint is still needed for ids and metadata, unless you also have a copy
+#'   of the metadata (see \code{\link{mcns_download_meta}}). The table also
+#'   contains many small fragments, which are dropped using the list of neurons
+#'   from that copy or else from neuprint, once per session.
 #'
 #'   Files with names ending \code{traced-only} or \code{significant-only} are
 #'   half the size and will work, but omit partners with a lower tracing status
@@ -122,14 +123,16 @@ mcns_cached_connections <- function(path, dataset=NULL) {
            conn=NULL, summary=FALSE, roi=NULL, by.roi=FALSE, progress=FALSE,
            chunk=TRUE, ...) {
     partners=match.arg(partners)
-    if(is.null(conn)) conn=mcns_neuprint()
+    if(is.null(conn)) conn=neuprint_or_local()
     usetable=isTRUE(same_segmentation(conn$dataset, dataset)) && is.null(roi) &&
       isFALSE(by.roi) && isTRUE(details) && ...length()==0
-    if(!usetable)
+    if(!usetable) {
+      check_online(conn)
       return(neuprintr::neuprint_connection_table(
         ids, partners = partners, details = details, threshold = threshold,
         conn = conn, summary = summary, roi = roi, by.roi = by.roi,
         progress = progress, chunk = chunk, ...))
+    }
     query_connections(tab, ids, partners = partners, threshold = threshold,
                       summary = summary, neurons = mcns_neuron_list(conn))
   }
@@ -138,8 +141,9 @@ mcns_cached_connections <- function(path, dataset=NULL) {
 # Use the table for the dataset being queried, if there is one in the folder
 cached_connections_dir <- function(dir) {
   function(ids, ..., conn=NULL) {
-    if(is.null(conn)) conn=mcns_neuprint()
+    if(is.null(conn)) conn=neuprint_or_local()
     path=find_connection_file(dir, conn$dataset)
+    if(is.na(path)) check_online(conn)
     fun=if(is.na(path)) neuprintr::neuprint_connection_table else
       connection_file_fun(path)
     fun(ids, ..., conn = conn)
@@ -210,6 +214,7 @@ mcns_neuron_list <- function(conn) {
     return(data.frame(bodyid=as.numeric(meta$bodyid), name=meta$name,
                       type=meta$type))
   if(is.null(neurons_cache[[conn$dataset]])) {
+    check_online(conn)
     nc=neuprintr::neuprint_fetch_custom(
       "MATCH (n:Neuron) RETURN n.bodyId AS bodyid, n.instance AS name, n.type AS type",
       conn = conn)

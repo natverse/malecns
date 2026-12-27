@@ -67,6 +67,9 @@ You only need to download each file once. In later sessions either
   neuprint. So do queries that the copy cannot answer: those for a different
   dataset, for bodies that are not neurons, or with \code{roiInfo=TRUE} or
   other extra arguments.
+
+  If neuprint cannot be reached, queries for numeric body ids use your local
+  files with a warning. You need both files for connectivity queries.
 }
 \examples{
 \dontrun{

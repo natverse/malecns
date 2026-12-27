@@ -1,6 +1,6 @@
 # forget earlier checks of the server
 reset_checks <- function() {
-  rm(list = ls(server_checks), envir = server_checks)
+  for (e in list(server_checks, offline_warnings)) rm(list = ls(e), envir = e)
 }
 
 test_that("files are downloaded once and then used", {
@@ -189,4 +189,48 @@ test_that("neuprint is checked for newer metadata once an hour", {
   expect_warning(m <- mcns_neuprint_meta(2), "Unable to check.*\nTimeout")
   expect_equal(m$type, "b")
   expect_no_warning(mcns_neuprint_meta(2))
+})
+
+test_that("local files are used when neuprint cannot be reached", {
+  skip_if_not_installed("arrow")
+  td <- tempfile("meta")
+  local_copy(td)
+  op <- options(malecns.meta = td, malecns.connections = td,
+                malecns.dataset = "male-cns:v1.0")
+  on.exit({options(op); unlink(td, recursive = TRUE); reset_checks()})
+  reset_checks()
+  lost <- function(...) stop("Could not resolve host")
+  local_mocked_bindings(neuprint_login = lost, neuprint_fetch = lost,
+                        .package = "neuprintr")
+  local_mocked_bindings(neuprint_login = lost, .package = "malevnc")
+
+  expect_warning(m <- mcns_neuprint_meta(c(2, 1)),
+                 "Unable to connect.*\nCould not resolve host")
+  expect_equal(m$type, c("b", "a"))
+  # only one warning an hour
+  expect_no_warning(df <- mcns_connection_table(1, partners = "out"))
+  expect_equal(df$partner, c(3, 2))
+  expect_equal(df$superclass, c("x", "x"))
+  expect_warning(
+    m <- suppressMessages(with_mcns(mcns_neuprint_meta(3),
+                                    dataset = "male-cns:v1.0.1")),
+    "v1.0.1")
+  expect_equal(m$type, "c")
+  offline_warnings[["male-cns:v1.0"]] <- Sys.time() - 3601
+  expect_warning(suppressMessages(p <- mcns_download_meta(dir = td)),
+                 "Unable to connect")
+  expect_true(file.exists(p))
+
+  # anything else needs neuprint
+  no <- "Local files cannot answer.*\nCould not resolve host"
+  expect_error(mcns_neuprint_meta("/type:a.*"), no)
+  expect_error(mcns_neuprint_meta(4), no)
+  expect_error(mcns_neuprint_meta(1, roiInfo = TRUE), no)
+  expect_error(mcns_connection_table("/type:a.*"), no)
+  expect_error(mcns_connection_table(1, roi = "GNG"), no)
+  options(malecns.connections = NULL)
+  expect_error(mcns_connection_table(1), no)
+  expect_error(mcns_download_meta(dir = td, refresh = TRUE), "^Could not")
+  options(malecns.meta = NULL)
+  expect_error(mcns_neuprint_meta(1), "^Could not resolve host")
 })
