@@ -138,7 +138,7 @@ local_copy <- function(td) {
     attr(meta, "last_mod") <- "1"
     saveRDS(meta, meta_file(td, attr(meta, "dataset")))
   }
-  arrow::write_feather(
+  arrow::write_ipc_file(
     data.frame(body_pre = 1, body_post = 2:3, weight = 5:6),
     file.path(td, "connectome-weights-male-cns-v1.0-minconf-0.5.feather"))
 }
