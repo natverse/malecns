@@ -11,9 +11,14 @@ test_that("files are downloaded once and then used", {
   expect_message(p <- mcns_download_connections("male-cns:v1.0", dir = td),
                  "Rprofile")
   expect_match(readLines(p), "/v1.0/.*male-cns-v1.0-minconf-0.5.feather$")
-  expect_equal(getOption("malecns.connections"), p)
+  expect_equal(getOption("malecns.connections"), dirname(p))
   suppressMessages(mcns_download_connections("male-cns:v1.0", dir = td))
+  # v1.0.1 has the same connections
+  p1 <- suppressMessages(mcns_download_connections("male-cns:v1.0.1", dir = td))
+  expect_equal(p1, p)
   expect_equal(n, 1)
+  suppressMessages(mcns_download_connections("male-cns:v0.9", dir = td))
+  expect_equal(n, 2)
   expect_error(mcns_download_connections("CNS", dir = td), "public release")
 })
 
@@ -96,6 +101,21 @@ test_that("downloaded metadata can replace neuprint", {
   expect_equal(mcns_neuprint_meta(1)$version, "2")
   msg <- capture_messages(mcns_download_meta(dir = td))
   expect_false(any(grepl("updated", msg)))
+
+  # metadata are only used for the exact version
+  v101 <- list(dataset = "male-cns:v1.0.1")
+  mod <- "3"
+  expect_equal(mcns_neuprint_meta(1, conn = v101)$version, "3")
+  suppressMessages(mcns_download_meta("male-cns:v1.0.1", dir = td))
+  n <- 0
+  expect_equal(mcns_neuprint_meta(1, conn = v101)$version, "3")
+  expect_equal(mcns_neuprint_meta(1)$version, "2")
+  expect_equal(n, 0)
+  options(malecns.meta = p)
+  expect_equal(mcns_neuprint_meta(1)$version, "2")
+  mcns_neuprint_meta(1, conn = v101)
+  mcns_neuprint_meta(1, conn = list(dataset = "cns"))
+  expect_equal(n, 2)
 
   options(malecns.meta = file.path(td, "missing.rds"))
   expect_error(mcns_neuprint_meta(1), "Cannot find metadata file")

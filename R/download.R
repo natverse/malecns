@@ -11,8 +11,16 @@
 #'
 #' @details You only need to download each file once. In later sessions either
 #'   call the same function again, which will use the existing file, or set the
-#'   option shown in the message, for example in your \code{.Rprofile}. Set the
-#'   option to \code{NULL} to go back to neuprint.
+#'   option shown in the message, for example in your \code{.Rprofile}. The
+#'   option contains the folder, so that you can keep files for more than one
+#'   release and the right one will be used for the active dataset. It can also
+#'   be the path to a single file. Set the option to \code{NULL} to go back to
+#'   neuprint.
+#'
+#'   Connections are the same for \code{male-cns:v1.0} and
+#'   \code{male-cns:v1.0.1}, so you only need the table for one of them. The
+#'   metadata are different, so a copy is only used for the exact version that it
+#'   came from.
 #'
 #'   An interrupted connection table download will carry on from where it
 #'   stopped when you call the function again.
@@ -32,28 +40,31 @@
 #'   \code{rappdirs::\link[rappdirs]{user_data_dir}} for this package.
 #'
 #' @return The path to the file, invisibly. The \code{malecns.connections} or
-#'   \code{malecns.meta} option is set to this path for the current session.
+#'   \code{malecns.meta} option is set to the folder for the current session.
 #' @export
 #' @examples
 #' \dontrun{
 #' mcns_download_connections()
 #' mcns_connection_table('DNa02', partners = 'out')
 #'
-#' mcns_download_meta()
+#' f=mcns_download_meta()
 #' mcns_neuprint_meta('/type:LC1.*')
 #' # when was this copy made?
-#' attr(readRDS(getOption("malecns.meta")), "downloaded")
+#' attr(readRDS(f), "downloaded")
 #' }
 mcns_download_connections <- function(
     dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
     dir=NULL) {
   version=release_version(dataset)
-  f=sprintf("connectome-weights-male-cns-%s-minconf-0.5.feather", version)
-  path=file.path(mcns_data_dir(dir), f)
-  if(!file.exists(path))
+  dir=mcns_data_dir(dir)
+  path=find_connection_file(dir, dataset)
+  if(is.na(path)) {
+    f=sprintf("connectome-weights-male-cns-%s-minconf-0.5.feather", version)
+    path=file.path(dir, f)
     download_file(sprintf(
       "https://storage.googleapis.com/flyem-male-cns/%s/connectome-data/flat-connectome/%s",
       version, f), path)
+  }
   use_file("malecns.connections", path)
 }
 
@@ -64,8 +75,7 @@ mcns_download_connections <- function(
 mcns_download_meta <- function(
     dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
     dir=NULL, refresh=FALSE) {
-  version=release_version(dataset)
-  path=file.path(mcns_data_dir(dir), sprintf("meta-male-cns-%s.rds", version))
+  path=meta_file(mcns_data_dir(dir), dataset)
   conn=mcns_neuprint(dataset = dataset)
   if(refresh || !file.exists(path)) {
     message("Fetching metadata for all neurons in ", dataset)
@@ -88,6 +98,9 @@ mcns_download_meta <- function(
   use_file("malecns.meta", path)
 }
 
+meta_file <- function(dir, dataset)
+  file.path(dir, sprintf("meta-male-cns-%s.rds", release_version(dataset)))
+
 meta_cache <- new.env(parent = emptyenv())
 
 neuprint_last_mod <- function(conn) {
@@ -109,7 +122,13 @@ cached_meta <- function(path) {
 downloaded_meta_table <- function(conn) {
   path=getOption("malecns.meta")
   if(is.null(path)) return(NULL)
-  meta=cached_meta(path.expand(path))
+  path=path.expand(path)
+  if(dir.exists(path)) {
+    if(!grepl("^male-cns:v[0-9.]+$", conn$dataset)) return(NULL)
+    path=meta_file(path, conn$dataset)
+    if(!file.exists(path)) return(NULL)
+  }
+  meta=cached_meta(path)
   if(identical(attr(meta, "dataset"), conn$dataset)) meta
 }
 
@@ -146,11 +165,13 @@ mcns_data_dir <- function(dir=NULL) {
   normalizePath(dir)
 }
 
+# The option is set to the folder so that it also works for other datasets
 use_file <- function(option, path) {
-  op=stats::setNames(list(path), option)
+  dir=dirname(path)
+  op=stats::setNames(list(dir), option)
   options(op)
   message("Using ", path, "\nTo do this in every session, add to your .Rprofile:\n",
-          "options(", option, "=", deparse(path), ")")
+          "options(", option, "=", deparse(dir), ")")
   invisible(path)
 }
 

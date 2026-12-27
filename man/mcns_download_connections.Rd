@@ -28,7 +28,7 @@ from neuprint.}
 }
 \value{
 The path to the file, invisibly. The \code{malecns.connections} or
-  \code{malecns.meta} option is set to this path for the current session.
+  \code{malecns.meta} option is set to the folder for the current session.
 }
 \description{
 \code{mcns_download_connections} downloads the table of
@@ -43,8 +43,16 @@ The path to the file, invisibly. The \code{malecns.connections} or
 \details{
 You only need to download each file once. In later sessions either
   call the same function again, which will use the existing file, or set the
-  option shown in the message, for example in your \code{.Rprofile}. Set the
-  option to \code{NULL} to go back to neuprint.
+  option shown in the message, for example in your \code{.Rprofile}. The
+  option contains the folder, so that you can keep files for more than one
+  release and the right one will be used for the active dataset. It can also
+  be the path to a single file. Set the option to \code{NULL} to go back to
+  neuprint.
+
+  Connections are the same for \code{male-cns:v1.0} and
+  \code{male-cns:v1.0.1}, so you only need the table for one of them. The
+  metadata are different, so a copy is only used for the exact version that it
+  came from.
 
   An interrupted connection table download will carry on from where it
   stopped when you call the function again.
@@ -63,9 +71,9 @@ You only need to download each file once. In later sessions either
 mcns_download_connections()
 mcns_connection_table('DNa02', partners = 'out')
 
-mcns_download_meta()
+f=mcns_download_meta()
 mcns_neuprint_meta('/type:LC1.*')
 # when was this copy made?
-attr(readRDS(getOption("malecns.meta")), "downloaded")
+attr(readRDS(f), "downloaded")
 }
 }

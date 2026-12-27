@@ -8,7 +8,8 @@ mcns_cached_connections(path, dataset = NULL)
 }
 \arguments{
 \item{path}{Path to a feather or parquet file with columns \code{body_pre},
-\code{body_post} and \code{weight}}
+\code{body_post} and \code{weight}, or to a folder containing files with
+their original names.}
 
 \item{dataset}{The dataset that the table comes from, e.g.
 \code{"male-cns:v1.0"}. By default this is found from the file name.}
@@ -30,13 +31,17 @@ The file to download is
 
   \code{options(malecns.connections="/path/to/connectome-weights-male-cns-v1.0-minconf-0.5.feather")}
 
-  You only need to call this function yourself if you have renamed the file, so
-  that the dataset can no longer be read from its name.
+  The option can also be a folder, in which case the table for the dataset
+  being queried is used, if there is one. You only need to call this function
+  yourself if you have renamed a file, so that the dataset can no longer be
+  read from its name.
 
-  The table is only used when it can give the same answer as neuprint.
-  Queries go to neuprint as usual when they are for a different dataset from
-  the table, use \code{roi} or \code{by.roi} (the table does not say where
-  connections are) or have other arguments such as \code{all_segments}.
+  The table is only used when it can give the same answer as neuprint. A table
+  for \code{male-cns:v1.0} can also be used for \code{male-cns:v1.0.1}, since
+  these have the same segmentation and connections. Queries go to neuprint as
+  usual when they are for a different dataset from the table, use \code{roi}
+  or \code{by.roi} (the table does not say where connections are) or have
+  other arguments such as \code{all_segments}.
 
   A connection to neuprint is still needed for ids and metadata. The table
   also contains many small fragments, which are dropped by fetching the list
@@ -45,7 +50,7 @@ The file to download is
   Files with names ending \code{traced-only} or \code{significant-only} are
   half the size and will work, but omit partners with a lower tracing status
   (typically under 0.5\% of synapses) so results will differ slightly from
-  neuprint.
+  neuprint. They are ignored when you give a folder.
 }
 \examples{
 \dontrun{
