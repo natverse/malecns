@@ -2,8 +2,9 @@
 #'
 #' @description Normally connectivity comes from neuprint. Set the
 #'   \code{malecns.connections} option to read it from somewhere else, either
-#'   the path to a downloaded table (see \code{\link{mcns_cached_connections}})
-#'   or a function provided by another package.
+#'   the path to a downloaded table or folder of tables (see
+#'   \code{\link{mcns_cached_connections}}) or a function provided by another
+#'   package.
 #'
 #' @details \code{\link{mcns_connection_table}} and
 #'   \code{\link{mcns_cosine_plot}} call this function. Ids, metadata, meshes and
@@ -28,11 +29,8 @@ mcns_connection_fun <- function() {
   if(is.null(f)) return(neuprintr::neuprint_connection_table)
   if(is.function(f)) return(f)
   if(!checkmate::test_string(f))
-    stop("Option malecns.connections must be a function, a file path or NULL")
-  # only open each file once per session
-  if(is.null(connections_cache[[f]]))
-    connections_cache[[f]] <- mcns_cached_connections(f)
-  connections_cache[[f]]
+    stop("Option malecns.connections must be a function, a path or NULL")
+  connection_file_fun(f)
 }
 
 connections_cache <- new.env(parent = emptyenv())
@@ -51,25 +49,31 @@ neurons_cache <- new.env(parent = emptyenv())
 #'
 #'   \code{options(malecns.connections="/path/to/connectome-weights-male-cns-v1.0-minconf-0.5.feather")}
 #'
-#'   You only need to call this function yourself if you have renamed the file, so
-#'   that the dataset can no longer be read from its name.
+#'   The option can also be a folder, in which case the table for the dataset
+#'   being queried is used, if there is one. You only need to call this function
+#'   yourself if you have renamed a file, so that the dataset can no longer be
+#'   read from its name.
 #'
-#'   The table is only used when it can give the same answer as neuprint.
-#'   Queries go to neuprint as usual when they are for a different dataset from
-#'   the table, use \code{roi} or \code{by.roi} (the table does not say where
-#'   connections are) or have other arguments such as \code{all_segments}.
+#'   The table is only used when it can give the same answer as neuprint. A table
+#'   for \code{male-cns:v1.0} can also be used for \code{male-cns:v1.0.1}, since
+#'   these have the same segmentation and connections. Queries go to neuprint as
+#'   usual when they are for a different dataset from the table, use \code{roi}
+#'   or \code{by.roi} (the table does not say where connections are) or have
+#'   other arguments such as \code{all_segments}.
 #'
-#'   A connection to neuprint is still needed for ids and metadata. The table
-#'   also contains many small fragments, which are dropped by fetching the list
-#'   of neurons from neuprint once per session.
+#'   Neuprint is still needed for ids and metadata, unless you also have a copy
+#'   of the metadata (see \code{\link{mcns_download_meta}}). The table also
+#'   contains many small fragments, which are dropped using the list of neurons
+#'   from that copy or else from neuprint, once per session.
 #'
 #'   Files with names ending \code{traced-only} or \code{significant-only} are
 #'   half the size and will work, but omit partners with a lower tracing status
 #'   (typically under 0.5\% of synapses) so results will differ slightly from
-#'   neuprint.
+#'   neuprint. They are ignored when you give a folder.
 #'
 #' @param path Path to a feather or parquet file with columns \code{body_pre},
-#'   \code{body_post} and \code{weight}
+#'   \code{body_post} and \code{weight}, or to a folder containing files with
+#'   their original names.
 #' @param dataset The dataset that the table comes from, e.g.
 #'   \code{"male-cns:v1.0"}. By default this is found from the file name.
 #'
@@ -96,6 +100,11 @@ mcns_cached_connections <- function(path, dataset=NULL) {
   path=path.expand(path)
   if(!file.exists(path))
     stop("Cannot find connection table: ", path)
+  if(dir.exists(path)) {
+    if(!is.null(dataset))
+      stop("Please give the path to a file, not a folder, to use `dataset`")
+    return(cached_connections_dir(path))
+  }
   if(is.null(dataset)) {
     version=stringr::str_match(basename(path), "male-cns-(v[0-9.]+[0-9])")[,2]
     if(is.na(version))
@@ -114,18 +123,58 @@ mcns_cached_connections <- function(path, dataset=NULL) {
            conn=NULL, summary=FALSE, roi=NULL, by.roi=FALSE, progress=FALSE,
            chunk=TRUE, ...) {
     partners=match.arg(partners)
-    if(is.null(conn)) conn=mcns_neuprint()
-    usetable=identical(conn$dataset, dataset) && is.null(roi) &&
+    if(is.null(conn)) conn=neuprint_or_local()
+    usetable=isTRUE(same_segmentation(conn$dataset, dataset)) && is.null(roi) &&
       isFALSE(by.roi) && isTRUE(details) && ...length()==0
-    if(!usetable)
+    if(!usetable) {
+      check_online(conn)
       return(neuprintr::neuprint_connection_table(
         ids, partners = partners, details = details, threshold = threshold,
         conn = conn, summary = summary, roi = roi, by.roi = by.roi,
         progress = progress, chunk = chunk, ...))
+    }
     query_connections(tab, ids, partners = partners, threshold = threshold,
                       summary = summary, neurons = mcns_neuron_list(conn))
   }
 }
+
+# Use the table for the dataset being queried, if there is one in the folder
+cached_connections_dir <- function(dir) {
+  function(ids, ..., conn=NULL) {
+    if(is.null(conn)) conn=neuprint_or_local()
+    path=find_connection_file(dir, conn$dataset)
+    if(is.na(path)) check_online(conn)
+    fun=if(is.na(path)) neuprintr::neuprint_connection_table else
+      connection_file_fun(path)
+    fun(ids, ..., conn = conn)
+  }
+}
+
+# only open each file (or folder) once per session
+connection_file_fun <- function(path) {
+  if(is.null(connections_cache[[path]]))
+    connections_cache[[path]] <- mcns_cached_connections(path)
+  connections_cache[[path]]
+}
+
+# Prefer the table for this exact version. NA when there is nothing suitable.
+find_connection_file <- function(dir, dataset) {
+  find_release_file(dir, dataset, paste0("^connectome-weights-male-cns-",
+    "v[0-9.]+-minconf-0\\.5\\.(feather|parquet)$"))
+}
+
+find_release_file <- function(dir, dataset, pattern) {
+  ff=dir(dir, pattern = pattern)
+  datasets=paste0("male-cns:", stringr::str_match(ff, "-(v[0-9.]+)-minconf")[,2])
+  ok=same_segmentation(datasets, dataset)
+  file.path(dir, ff[ok][order(datasets[ok] != dataset)])[1]
+}
+
+# The segmentation is the same when only the third part of the version differs
+same_segmentation <- function(x, y)
+  sub(patch_version, "\\1", x) == sub(patch_version, "\\1", y)
+
+patch_version <- "^(male-cns:v[0-9]+\\.[0-9]+)\\.[0-9]+$"
 
 # Same result as neuprintr::neuprint_connection_table(details=TRUE)
 query_connections <- function(tab, ids, partners, threshold, summary, neurons) {
@@ -170,6 +219,7 @@ mcns_neuron_list <- function(conn) {
     return(data.frame(bodyid=as.numeric(meta$bodyid), name=meta$name,
                       type=meta$type))
   if(is.null(neurons_cache[[conn$dataset]])) {
+    check_online(conn)
     nc=neuprintr::neuprint_fetch_custom(
       "MATCH (n:Neuron) RETURN n.bodyId AS bodyid, n.instance AS name, n.type AS type",
       conn = conn)

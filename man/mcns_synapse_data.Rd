@@ -18,10 +18,13 @@ mcns_synapse_data(
 those between neurons, as in
 \code{neuprintr::\link[neuprintr]{neuprint_connection_table}}.}
 
-\item{path}{Path to the table of synapses between neurons.}
+\item{path}{Path to the table of synapses between neurons or to a folder
+containing tables for one or more releases.}
 
 \item{dataset}{The dataset that the table must contain. Defaults to the
-active dataset, see \code{\link{choose_mcns_dataset}}.}
+active dataset, see \code{\link{choose_mcns_dataset}}. A table for
+\code{male-cns:v1.0} can also be used for \code{male-cns:v1.0.1}, which has
+the same segmentation.}
 }
 \value{
 A lazy \code{tbl}. Column names are the same as in the tables from

@@ -122,3 +122,20 @@ test_that("synapses with fragments", {
   g <- synapse_file(synapses, file.path(d, "renamed.parquet"))
   expect_error(mcns_synapse_data(all_segments = TRUE, path = g), "-neurons.parquet")
 })
+
+test_that("synapse table can be chosen from a folder", {
+  td <- tempfile("synapses")
+  dir.create(td)
+  on.exit(unlink(td, recursive = TRUE))
+  add <- function(v, i) synapse_file(synapses[i, ], file.path(td, sprintf(
+    "syn-partners-male-cns-%s-minconf-0.5-neurons.parquet", v)),
+    paste0("male-cns:", v))
+  n <- function(v) nrow(dplyr::collect(
+    mcns_synapse_data(path = td, dataset = paste0("male-cns:", v))))
+  add("v0.9", 1:2)
+  expect_error(n("v1.0"), "Cannot find a synapse table for `male-cns:v1.0`")
+  add("v1.0", 1:3)
+  expect_equal(c(n("v0.9"), n("v1.0"), n("v1.0.1")), c(2, 3, 3))
+  add("v1.0.1", 1:4)
+  expect_equal(c(n("v1.0"), n("v1.0.1")), c(3, 4))
+})

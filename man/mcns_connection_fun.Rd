@@ -13,8 +13,9 @@ A function, by default
 \description{
 Normally connectivity comes from neuprint. Set the
   \code{malecns.connections} option to read it from somewhere else, either
-  the path to a downloaded table (see \code{\link{mcns_cached_connections}})
-  or a function provided by another package.
+  the path to a downloaded table or folder of tables (see
+  \code{\link{mcns_cached_connections}}) or a function provided by another
+  package.
 }
 \details{
 \code{\link{mcns_connection_table}} and

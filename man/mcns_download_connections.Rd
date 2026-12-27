@@ -34,7 +34,7 @@ the active dataset, see \code{\link{choose_mcns_dataset}}.}
 }
 \value{
 The path to the file, invisibly. The \code{malecns.connections},
-  \code{malecns.meta} or \code{malecns.synapses} option is set to this path
+  \code{malecns.meta} or \code{malecns.synapses} option is set to the folder
   for the current session.
 }
 \description{
@@ -54,8 +54,16 @@ The path to the file, invisibly. The \code{malecns.connections},
 \details{
 You only need to download each file once. In later sessions either
   call the same function again, which will use the existing file, or set the
-  option shown in the message, for example in your \code{.Rprofile}. Set the
-  option to \code{NULL} to go back to neuprint.
+  option shown in the message, for example in your \code{.Rprofile}. The
+  option contains the folder, so that you can keep files for more than one
+  release and the right one will be used for the active dataset. It can also
+  be the path to a single file. Set the option to \code{NULL} to go back to
+  neuprint.
+
+  Connections and synapses are the same for \code{male-cns:v1.0} and
+  \code{male-cns:v1.0.1}, so you only need the tables for one of them. The
+  metadata are different, so a copy is only used for the exact version that it
+  came from.
 
   An interrupted connection or synapse table download will carry on from
   where it stopped when you call the function again.
@@ -65,22 +73,27 @@ You only need to download each file once. In later sessions either
 
   Metadata come from neuprint and take about a minute to fetch (10 MB on
   disk). Annotations for a release can still be updated in neuprint. Your copy
-  will not change until you use \code{refresh=TRUE}, but calling
-  \code{mcns_download_meta} will tell you if there is something newer. Turning a
-  query such as \code{"/type:LC1.*"} into body ids still uses neuprint. So do
-  queries that the copy cannot answer: those for a different dataset, for
-  bodies that are not neurons, or with \code{roiInfo=TRUE} or other extra
-  arguments.
+  will not change until you use \code{refresh=TRUE}, but you will get a warning
+  if there is something newer. This is checked at most once an hour for each
+  dataset.
+
+  Turning a query such as \code{"/type:LC1.*"} into body ids still uses
+  neuprint. So do queries that the copy cannot answer: those for a different
+  dataset, for bodies that are not neurons, or with \code{roiInfo=TRUE} or
+  other extra arguments.
+
+  If neuprint cannot be reached, queries for numeric body ids use your local
+  files with a warning. You need both files for connectivity queries.
 }
 \examples{
 \dontrun{
 mcns_download_connections()
 mcns_connection_table('DNa02', partners = 'out')
 
-mcns_download_meta()
+f=mcns_download_meta()
 mcns_neuprint_meta('/type:LC1.*')
 # when was this copy made?
-attr(readRDS(getOption("malecns.meta")), "downloaded")
+attr(readRDS(f), "downloaded")
 
 mcns_download_synapses()
 mcns_synapse_data()

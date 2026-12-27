@@ -25,9 +25,12 @@
 #' @param all_segments Whether to include synapses with fragments as well as
 #'   those between neurons, as in
 #'   \code{neuprintr::\link[neuprintr]{neuprint_connection_table}}.
-#' @param path Path to the table of synapses between neurons.
+#' @param path Path to the table of synapses between neurons or to a folder
+#'   containing tables for one or more releases.
 #' @param dataset The dataset that the table must contain. Defaults to the
-#'   active dataset, see \code{\link{choose_mcns_dataset}}.
+#'   active dataset, see \code{\link{choose_mcns_dataset}}. A table for
+#'   \code{male-cns:v1.0} can also be used for \code{male-cns:v1.0.1}, which has
+#'   the same segmentation.
 #'
 #' @return A lazy \code{tbl}. Column names are the same as in the tables from
 #'   \url{https://male-cns.janelia.org/download/}:
@@ -83,6 +86,13 @@ mcns_synapse_data <- function(details=FALSE, all_segments=FALSE,
     stop("Please use mcns_download_synapses() to download the synapse table or ",
          "set option malecns.synapses to its location.")
   path=path.expand(path)
+  if(dir.exists(path)) {
+    dir=path
+    path=find_synapse_file(dir, dataset)
+    if(is.na(path))
+      stop("Cannot find a synapse table for `", dataset, "` in: ", dir,
+           "\nPlease use mcns_download_synapses() to download it.")
+  }
   if(isTRUE(all_segments)) {
     if(!grepl("-neurons\\.parquet$", path))
       stop("all_segments=TRUE needs a file name ending in -neurons.parquet so ",
@@ -97,7 +107,7 @@ mcns_synapse_data <- function(details=FALSE, all_segments=FALSE,
   con=synapse_con()
   for(p in path) {
     found=synapse_table_dataset(con, p)
-    if(!identical(found, dataset))
+    if(!isTRUE(same_segmentation(found, dataset)))
       stop("The synapse table is for `", found, "` but you asked for `",
            dataset, "`.\nSee ?choose_mcns_dataset")
   }
@@ -157,6 +167,10 @@ mcns_synapses_in_mesh <- function(surf, syn=mcns_synapse_data(details = TRUE),
   xyz=mcns_xyz(as.matrix(pts), inunits = "raw", outunits = units)
   dplyr::semi_join(syn, pts[nat::pointsinside(xyz, surf), ], by = cols)
 }
+
+find_synapse_file <- function(dir, dataset)
+  find_release_file(dir, dataset, paste0("^syn-partners-male-cns-v[0-9.]+-",
+                                         "minconf-0\\.5-neurons\\.parquet$"))
 
 .synapses <- new.env(parent = emptyenv())
 

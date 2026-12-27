@@ -62,8 +62,8 @@ mcns_neuprint <- function(token=Sys.getenv("neuprint_token"),
 #' @inheritParams neuprintr::neuprint_connection_table
 #' @param conn Optional, a \code{\link[neuprintr]{neuprint_connection}} object,
 #'   which also specifies the neuPrint server. Defaults to
-#'   \code{\link[malevnc]{manc_neuprint}()} to ensure that query is against the
-#'   VNC dataset.
+#'   \code{\link{mcns_neuprint}()}. If neuprint cannot be reached, local files
+#'   will be used where possible (see \code{\link{mcns_download_meta}}).
 #' @param ... additional arguments passed to
 #'   \code{\link[neuprintr]{neuprint_connection_table}}
 #'
@@ -91,10 +91,13 @@ mcns_connection_table <- function(ids, partners=c("inputs", "outputs"),
                                   moredetails=c("group", "superclass", "somaSide"),
                                   summary=FALSE, threshold = 1L,
                                   roi=NULL, by.roi=FALSE,
-                                  conn=mcns_neuprint(), ...) {
+                                  conn=NULL, ...) {
   # malevnc::manc_connection_table(ids=ids, partners=partners, moredetails = moredetails, conn=conn, summary=summary, ...)
+  if(is.null(conn)) conn=neuprint_or_local()
+  if(is_query(ids)) check_online(conn)
   ids=mcns_ids(ids)
   connfun=mcns_connection_fun()
+  if(identical(connfun, neuprintr::neuprint_connection_table)) check_online(conn)
   res=connfun(ids, partners=partners, details = T, threshold = threshold,
               conn=conn, summary=summary, roi=roi, by.roi=by.roi, ...)
   if(!is.logical(moredetails)) {
@@ -124,8 +127,8 @@ mcns_connection_table <- function(ids, partners=c("inputs", "outputs"),
 #' @inheritParams malevnc::manc_neuprint_meta
 #' @param conn Optional, a \code{\link[neuprintr]{neuprint_connection}} object,
 #'   which also specifies the neuPrint server. Defaults to
-#'   \code{\link[malevnc]{manc_neuprint}()} to ensure that query is against the
-#'   VNC dataset.
+#'   \code{\link{mcns_neuprint}()}. If neuprint cannot be reached, local files
+#'   will be used where possible (see \code{\link{mcns_download_meta}}).
 #' @param ... Additional arguments passed to
 #'   \code{\link[neuprintr]{neuprint_get_meta}}
 #' @return A data.frame with one row for each (unique) input id and NAs for all
@@ -158,13 +161,16 @@ mcns_connection_table <- function(ids, partners=c("inputs", "outputs"),
 #' # neurons that are RT or PRT should probably have a superclass
 #' mnm.nscprt=mcns_neuprint_meta("where:NOT exists(n.superclass) AND n.statusLabel CONTAINS 'Roughly'")
 #' mnm.nscprt %>% count()
-mcns_neuprint_meta <- function(ids=NULL, conn=mcns_neuprint(), roiInfo=FALSE,
+mcns_neuprint_meta <- function(ids=NULL, conn=NULL, roiInfo=FALSE,
                                simplify.xyz=TRUE, cache=NA, ...) {
+  if(is.null(conn)) conn=neuprint_or_local()
   res=NULL
   if(isFALSE(roiInfo) && ...length()==0)
     res=downloaded_meta(ids, conn=conn)
-  if(is.null(res))
+  if(is.null(res)) {
+    check_online(conn)
     res=with_mcns(neuprint_meta_raw(ids, conn=conn, roiInfo = roiInfo, ...))
+  }
   res$bodyid=as.numeric(res$bodyid)
   # sort by body if if we were relying on dvid annotations
   if(simplify.xyz) {

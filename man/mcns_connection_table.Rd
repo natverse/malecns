@@ -12,7 +12,7 @@ mcns_connection_table(
   threshold = 1L,
   roi = NULL,
   by.roi = FALSE,
-  conn = mcns_neuprint(),
+  conn = NULL,
   ...
 )
 }
@@ -42,8 +42,8 @@ region of interest (ROI)}
 
 \item{conn}{Optional, a \code{\link[neuprintr]{neuprint_connection}} object,
 which also specifies the neuPrint server. Defaults to
-\code{\link[malevnc]{manc_neuprint}()} to ensure that query is against the
-VNC dataset.}
+\code{\link{mcns_neuprint}()}. If neuprint cannot be reached, local files
+will be used where possible (see \code{\link{mcns_download_meta}}).}
 
 \item{...}{additional arguments passed to
 \code{\link[neuprintr]{neuprint_connection_table}}}
