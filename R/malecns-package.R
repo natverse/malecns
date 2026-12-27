@@ -1,5 +1,5 @@
 #' @keywords internal
-#' @section Package Options: There are three package options:
+#' @section Package Options: There are four package options:
 #'
 #' \itemize{
 #'
@@ -16,6 +16,10 @@
 #'   metadata, or a folder of copies for different releases, to be used in place
 #'   of neuprint. See
 #'   \code{\link{mcns_download_meta}}.
+#'
+#'   \item \code{malecns.synapses} Optional path to a table of synapses between
+#'   neurons, or a folder of tables for different releases. See
+#'   \code{\link{mcns_synapse_data}}.
 #'
 #'   }
 #'

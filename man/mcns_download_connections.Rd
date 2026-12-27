@@ -2,12 +2,19 @@
 % Please edit documentation in R/download.R
 \name{mcns_download_connections}
 \alias{mcns_download_connections}
+\alias{mcns_download_synapses}
 \alias{mcns_download_meta}
 \title{Download malecns data for faster or repeatable queries}
 \usage{
 mcns_download_connections(
   dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
   dir = NULL
+)
+
+mcns_download_synapses(
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
+  dir = NULL,
+  refresh = FALSE
 )
 
 mcns_download_meta(
@@ -23,12 +30,12 @@ the active dataset, see \code{\link{choose_mcns_dataset}}.}
 \item{dir}{Folder for the file. Defaults to a
 \code{rappdirs::\link[rappdirs]{user_data_dir}} for this package.}
 
-\item{refresh}{Whether to replace an existing copy with the latest metadata
-from neuprint.}
+\item{refresh}{Whether to replace an existing copy with the latest version.}
 }
 \value{
-The path to the file, invisibly. The \code{malecns.connections} or
-  \code{malecns.meta} option is set to the folder for the current session.
+The path to the file, invisibly. The \code{malecns.connections},
+  \code{malecns.meta} or \code{malecns.synapses} option is set to the folder
+  for the current session.
 }
 \description{
 \code{mcns_download_connections} downloads the table of
@@ -39,6 +46,10 @@ The path to the file, invisibly. The \code{malecns.connections} or
   \code{mcns_download_meta} saves the metadata (types, sides, classes etc) for
   every neuron in a public release. \code{\link{mcns_neuprint_meta}} then
   uses this copy, so that queries are faster and always give the same answer.
+
+  \code{mcns_download_synapses} downloads a table of every synapse between
+  neurons in a public release (1.3 GB for \code{male-cns:v1.0}) for use with
+  \code{\link{mcns_synapse_data}}.
 }
 \details{
 You only need to download each file once. In later sessions either
@@ -49,13 +60,16 @@ You only need to download each file once. In later sessions either
   be the path to a single file. Set the option to \code{NULL} to go back to
   neuprint.
 
-  Connections are the same for \code{male-cns:v1.0} and
-  \code{male-cns:v1.0.1}, so you only need the table for one of them. The
+  Connections and synapses are the same for \code{male-cns:v1.0} and
+  \code{male-cns:v1.0.1}, so you only need the tables for one of them. The
   metadata are different, so a copy is only used for the exact version that it
   came from.
 
-  An interrupted connection table download will carry on from where it
-  stopped when you call the function again.
+  An interrupted connection or synapse table download will carry on from
+  where it stopped when you call the function again.
+  \code{mcns_download_synapses} will tell you if there is a newer version of
+  the table (based on its size and date) but only replaces your copy when you
+  use \code{refresh=TRUE}.
 
   Metadata come from neuprint and take about a minute to fetch (10 MB on
   disk). Annotations for a release can still be updated in neuprint. Your copy
@@ -80,5 +94,8 @@ f=mcns_download_meta()
 mcns_neuprint_meta('/type:LC1.*')
 # when was this copy made?
 attr(readRDS(f), "downloaded")
+
+mcns_download_synapses()
+mcns_synapse_data()
 }
 }

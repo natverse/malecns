@@ -17,6 +17,9 @@ LazyData: true
 Suggests:
     arrow,
     curl (>= 5.0.0),
+    DBI,
+    dbplyr,
+    duckdb,
     spelling,
     remotes,
     testthat (>= 3.0.0),

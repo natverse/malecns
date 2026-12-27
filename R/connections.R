@@ -159,17 +159,22 @@ connection_file_fun <- function(path) {
 
 # Prefer the table for this exact version. NA when there is nothing suitable.
 find_connection_file <- function(dir, dataset) {
-  ff=dir(dir, pattern = "^connectome-weights-male-cns-v[0-9.]+-minconf-0\\.5\\.(feather|parquet)$")
+  find_release_file(dir, dataset, paste0("^connectome-weights-male-cns-",
+    "v[0-9.]+-minconf-0\\.5\\.(feather|parquet)$"))
+}
+
+find_release_file <- function(dir, dataset, pattern) {
+  ff=dir(dir, pattern = pattern)
   datasets=paste0("male-cns:", stringr::str_match(ff, "-(v[0-9.]+)-minconf")[,2])
   ok=same_segmentation(datasets, dataset)
   file.path(dir, ff[ok][order(datasets[ok] != dataset)])[1]
 }
 
 # The segmentation is the same when only the third part of the version differs
-same_segmentation <- function(x, y) {
-  patch="^(male-cns:v[0-9]+\\.[0-9]+)\\.[0-9]+$"
-  sub(patch, "\\1", x) == sub(patch, "\\1", y)
-}
+same_segmentation <- function(x, y)
+  sub(patch_version, "\\1", x) == sub(patch_version, "\\1", y)
+
+patch_version <- "^(male-cns:v[0-9]+\\.[0-9]+)\\.[0-9]+$"
 
 # Same result as neuprintr::neuprint_connection_table(details=TRUE)
 query_connections <- function(tab, ids, partners, threshold, summary, neurons) {

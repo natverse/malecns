@@ -45,6 +45,128 @@ test_that("download_file only leaves complete files", {
   expect_false(file.exists(paste0(out, "2")))
 })
 
+test_that("download_file continues the right partial file", {
+  skip_if_not_installed("curl")
+  td <- tempfile("dl")
+  dir.create(td)
+  on.exit(unlink(td, recursive = TRUE))
+  # local files have no checksum
+  local_mocked_bindings(check_download = function(...) TRUE)
+  src <- file.path(td, "src.txt")
+  url <- paste0("file://", src)
+  out <- file.path(td, "out.txt")
+  other <- file.path(td, "out.txt2.123.part")
+  writeLines("other", other)
+  cat("abcdefghij", file = src)
+  Sys.setFileTime(src, as.POSIXct("2026-01-02 03:04:05", tz = "UTC"))
+  part_name <- function() {
+    local_mocked_bindings(
+      multi_download = function(url, destfile, ...) stop(basename(destfile)),
+      .package = "curl")
+    msg <- tryCatch(suppressMessages(download_file(url, out)),
+                    error = conditionMessage)
+    file.path(td, msg)
+  }
+
+  # capitals show which part of the file was not downloaded again
+  cat("ABCD", file = part_name())
+  expect_message(download_file(url, out), "Continuing")
+  expect_equal(readLines(out, warn = FALSE), "ABCDefghij")
+  expect_equal(as.numeric(file.mtime(out)), as.numeric(file.mtime(src)))
+  expect_false(remote_file_newer(url, out))
+
+  # an old partial file is not used when there is a new version
+  old <- part_name()
+  cat("ABCD", file = old)
+  cat("0123456789", file = src)
+  expect_true(remote_file_newer(url, out))
+  suppressMessages(download_file(url, out))
+  expect_equal(readLines(out, warn = FALSE), "0123456789")
+  expect_false(file.exists(old))
+  expect_true(file.exists(other))
+  expect_length(dir(td), 3)
+
+  # different size but the same time
+  mtime <- file.mtime(src)
+  cat("012345", file = src)
+  Sys.setFileTime(src, mtime)
+  expect_true(remote_file_newer(url, out))
+
+  # server does not give the size
+  local_mocked_bindings(remote_file_info = function(url)
+    list(size = NA_real_, modified = mtime, etag = "abc"))
+  suppressMessages(download_file(url, out))
+  expect_equal(readLines(out, warn = FALSE), "012345")
+  expect_false(remote_file_newer(url, out))
+})
+
+test_that("a complete partial file is still checked", {
+  skip_if_not_installed("curl")
+  td <- tempfile("dl")
+  dir.create(td)
+  on.exit(unlink(td, recursive = TRUE))
+  out <- file.path(td, "out.txt")
+  part <- paste0(out, ".abc-9.part")
+  hash <- "x-goog-hash: crc32c=4waSgw=="
+  local_mocked_bindings(remote_file_info = function(url)
+    list(size = 9, modified = Sys.time(), etag = "abc", headers = hash))
+  cat("123456780", file = part)
+  expect_error(download_file("unused", out), "damaged")
+  expect_length(dir(td), 0)
+  cat("123456789", file = part)
+  download_file("unused", out)
+  expect_equal(dir(td), "out.txt")
+})
+
+test_that("remote_file_newer is quiet when offline", {
+  skip_if_not_installed("curl")
+  src <- tempfile()
+  url <- paste0("file://", src)
+  out <- tempfile()
+  expect_true(is.na(remote_file_newer(url, out)))
+})
+
+test_that("synapse table is only replaced on request", {
+  skip_if_not_installed("curl")
+  td <- tempfile("dl")
+  op <- options(malecns.synapses = NULL)
+  on.exit({options(op); unlink(td, recursive = TRUE)})
+  n <- 0
+  newer <- FALSE
+  local_mocked_bindings(
+    download_file = function(url, path) {
+      n <<- n + 1
+      writeLines(url, path)
+    },
+    remote_file_newer = function(url, path) newer)
+  get <- function(...)
+    capture_messages(mcns_download_synapses("male-cns:v1.0", dir = td, ...))
+  get()
+  expect_equal(getOption("malecns.synapses"), normalizePath(td))
+  p <- dir(td, full.names = TRUE)
+  expect_match(readLines(p), "^https://flyem.mrc.*v1.0.*-neurons.parquet$")
+  expect_false(any(grepl("newer", get())))
+  get(refresh = TRUE)
+  newer <- NA # offline
+  expect_false(any(grepl("newer", get())))
+  expect_equal(n, 1)
+  newer <- TRUE
+  expect_true(any(grepl("newer", get())))
+  expect_equal(n, 1)
+  get(refresh = TRUE)
+  expect_equal(n, 2)
+
+  # v1.0.1 has the same segmentation, so uses the v1.0 table
+  newer <- FALSE
+  get101 <- function(dir)
+    suppressMessages(mcns_download_synapses("male-cns:v1.0.1", dir = dir))
+  expect_equal(basename(get101(td)), basename(p))
+  expect_equal(n, 2)
+  unlink(p)
+  expect_equal(basename(get101(td)), basename(p))
+  expect_equal(n, 3)
+})
+
 test_that("downloads are checked by md5 or crc32c", {
   tf <- tempfile()
   on.exit(unlink(tf))

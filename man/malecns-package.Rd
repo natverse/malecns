@@ -9,7 +9,7 @@
 Provides access to the latest 'Janelia FlyEM' datasets by providing a thin wrapper around the 'malevnc' package.
 }
 \section{Package Options}{
- There are three package options:
+ There are four package options:
 
 \itemize{
 
@@ -26,6 +26,10 @@ Provides access to the latest 'Janelia FlyEM' datasets by providing a thin wrapp
   metadata, or a folder of copies for different releases, to be used in place
   of neuprint. See
   \code{\link{mcns_download_meta}}.
+
+  \item \code{malecns.synapses} Optional path to a table of synapses between
+  neurons, or a folder of tables for different releases. See
+  \code{\link{mcns_synapse_data}}.
 
   }
 

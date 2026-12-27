@@ -9,6 +9,10 @@
 #'   every neuron in a public release. \code{\link{mcns_neuprint_meta}} then
 #'   uses this copy, so that queries are faster and always give the same answer.
 #'
+#'   \code{mcns_download_synapses} downloads a table of every synapse between
+#'   neurons in a public release (1.3 GB for \code{male-cns:v1.0}) for use with
+#'   \code{\link{mcns_synapse_data}}.
+#'
 #' @details You only need to download each file once. In later sessions either
 #'   call the same function again, which will use the existing file, or set the
 #'   option shown in the message, for example in your \code{.Rprofile}. The
@@ -17,13 +21,16 @@
 #'   be the path to a single file. Set the option to \code{NULL} to go back to
 #'   neuprint.
 #'
-#'   Connections are the same for \code{male-cns:v1.0} and
-#'   \code{male-cns:v1.0.1}, so you only need the table for one of them. The
+#'   Connections and synapses are the same for \code{male-cns:v1.0} and
+#'   \code{male-cns:v1.0.1}, so you only need the tables for one of them. The
 #'   metadata are different, so a copy is only used for the exact version that it
 #'   came from.
 #'
-#'   An interrupted connection table download will carry on from where it
-#'   stopped when you call the function again.
+#'   An interrupted connection or synapse table download will carry on from
+#'   where it stopped when you call the function again.
+#'   \code{mcns_download_synapses} will tell you if there is a newer version of
+#'   the table (based on its size and date) but only replaces your copy when you
+#'   use \code{refresh=TRUE}.
 #'
 #'   Metadata come from neuprint and take about a minute to fetch (10 MB on
 #'   disk). Annotations for a release can still be updated in neuprint. Your copy
@@ -44,8 +51,9 @@
 #' @param dir Folder for the file. Defaults to a
 #'   \code{rappdirs::\link[rappdirs]{user_data_dir}} for this package.
 #'
-#' @return The path to the file, invisibly. The \code{malecns.connections} or
-#'   \code{malecns.meta} option is set to the folder for the current session.
+#' @return The path to the file, invisibly. The \code{malecns.connections},
+#'   \code{malecns.meta} or \code{malecns.synapses} option is set to the folder
+#'   for the current session.
 #' @export
 #' @examples
 #' \dontrun{
@@ -56,6 +64,9 @@
 #' mcns_neuprint_meta('/type:LC1.*')
 #' # when was this copy made?
 #' attr(readRDS(f), "downloaded")
+#'
+#' mcns_download_synapses()
+#' mcns_synapse_data()
 #' }
 mcns_download_connections <- function(
     dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
@@ -73,8 +84,29 @@ mcns_download_connections <- function(
   use_file("malecns.connections", path)
 }
 
-#' @param refresh Whether to replace an existing copy with the latest metadata
-#'   from neuprint.
+#' @rdname mcns_download_connections
+#' @export
+mcns_download_synapses <- function(
+    dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
+    dir=NULL, refresh=FALSE) {
+  # one table for each segmentation, e.g. v1.0 for v1.0.1
+  version=release_version(sub(patch_version, "\\1", dataset))
+  dir=mcns_data_dir(dir)
+  path=find_synapse_file(dir, dataset)
+  if(is.na(path))
+    path=file.path(dir, sprintf(
+      "syn-partners-male-cns-%s-minconf-0.5-neurons.parquet", version))
+  url=paste0("https://flyem.mrc-lmb.cam.ac.uk/flyconnectome/malecns/",
+             basename(path))
+  if(!file.exists(path) || (refresh && !isFALSE(remote_file_newer(url, path))))
+    download_file(url, path)
+  else if(!refresh && isTRUE(remote_file_newer(url, path)))
+    message("There is a newer version of the synapse table. ",
+            "Use refresh=TRUE to download it.")
+  use_file("malecns.synapses", path)
+}
+
+#' @param refresh Whether to replace an existing copy with the latest version.
 #' @rdname mcns_download_connections
 #' @export
 mcns_download_meta <- function(
@@ -259,24 +291,63 @@ use_file <- function(option, path) {
   invisible(path)
 }
 
-# Resumable download that only creates `path` once it is complete
+# Size, time and version (etag) of a remote file without downloading it.
+# accept_encoding stops servers from compressing the file as they send it, since
+# then we would not know the size and could not continue partial downloads.
+remote_file_info <- function(url) {
+  h=curl::new_handle(nobody = TRUE, filetime = TRUE, failonerror = TRUE,
+                     accept_encoding = "identity", connecttimeout = 10)
+  res=curl::curl_fetch_memory(url, handle = h)
+  headers=curl::parse_headers_list(res$headers)
+  etag=headers[["etag"]]
+  size=headers[["content-length"]]
+  list(size=if(is.null(size)) NA_real_ else as.numeric(size),
+       modified=res$modified,
+       etag=if(is.null(etag)) "" else gsub("^W/|\"", "", etag),
+       headers=curl::parse_headers(res$headers))
+}
+
+# Is there a newer version of a file? NA if we cannot tell e.g. when offline
+remote_file_newer <- function(url, path) {
+  info=tryCatch(remote_file_info(url), error = function(e) NULL)
+  if(is.null(info)) return(NA)
+  # allow for file systems with coarse times
+  isTRUE(info$size != file.size(path)) ||
+    isTRUE(info$modified > file.mtime(path) + 2)
+}
+
+# Resumable download that only creates `path` once it is complete. `path` will
+# have the same modification time as the remote file.
 download_file <- function(url, path) {
   check_package_available("curl")
-  part=paste0(path, ".part")
-  message("Downloading ", url)
-  res=curl::multi_download(url, part, resume = TRUE, timeout = 0)
-  if(!isTRUE(res$success) || !res$status_code %in% c(0, 200, 206)) {
-    # the partial file cannot be continued
-    if(res$status_code %in% c(404, 416)) unlink(part)
-    stop("Download failed",
-         if(!is.na(res$error)) paste0(": ", res$error)
-         else paste0(" (status ", res$status_code, ")"),
-         ". Please try again to continue it.")
+  info=tryCatch(remote_file_info(url), error = function(e)
+    stop("Download failed: ", conditionMessage(e), call. = FALSE))
+  # name partial files by version so that we never join two different ones
+  version=c(if(nzchar(info$etag)) info$etag else as.numeric(info$modified),
+            info$size)
+  part=paste0(path, ".", gsub("[^A-Za-z0-9]+", "-",
+                              paste(version, collapse = "-")), ".part")
+  parts=list.files(dirname(path), full.names = TRUE)
+  parts=parts[startsWith(basename(parts), paste0(basename(path), ".")) &
+                endsWith(parts, ".part")]
+  unlink(parts[basename(parts) != basename(part)])
+
+  done=if(file.exists(part)) file.size(part) else 0
+  if(!isTRUE(done == info$size)) {
+    message(if(done > 0) "Continuing download of " else "Downloading ", url,
+            if(!is.na(info$size)) sprintf(" (%.0f MB)", (info$size-done)/1e6))
+    res=curl::multi_download(url, part, resume = TRUE, timeout = 0,
+                             accept_encoding = "identity", failonerror = TRUE)
+    if(!isTRUE(res$success))
+      stop("Download failed", if(!is.na(res$error)) paste0(": ", res$error),
+           ". Please try again to continue it.")
   }
-  if(!check_download(part, res$headers[[1]])) {
+  if(isTRUE(file.size(part) != info$size) ||
+     !check_download(part, info$headers)) {
     unlink(part)
     stop("The downloaded file is damaged. Please try again.")
   }
+  if(!is.na(info$modified)) Sys.setFileTime(part, info$modified)
   file.rename(part, path)
   invisible(path)
 }
