@@ -113,7 +113,7 @@ mcns_cached_connections <- function(path, dataset=NULL) {
     dataset=paste0("male-cns:", version)
   }
   tab=arrow::open_dataset(
-    path, format = if(grepl("\\.parquet$", path)) "parquet" else "feather")
+    path, format = if(grepl("\\.parquet$", path)) "parquet" else "ipc")
   missing_cols=setdiff(c("body_pre", "body_post", "weight"), names(tab))
   if(length(missing_cols))
     stop("Connection table lacks columns: ",

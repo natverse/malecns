@@ -28,7 +28,7 @@ test_that("downloaded connection table can replace neuprint", {
   op <- options(malecns.connections = tf)
   on.exit({options(op); unlink(tf)})
   # 99 is a fragment i.e. not in the list of neurons
-  arrow::write_feather(
+  arrow::write_ipc_file(
     data.frame(body_pre = c(1, 1, 2, 99, 3), body_post = c(2, 3, 3, 3, 1),
                weight = c(10L, 5L, 7L, 50L, 1L)), tf)
   neurons <- data.frame(bodyid = 1:3, name = c("a_L", "b_L", NA),
@@ -74,7 +74,7 @@ test_that("the right file is chosen from a folder", {
   add <- function(version, weight, suffix = "") {
     f <- sprintf("connectome-weights-male-cns-%s-minconf-0.5%s.feather",
                  version, suffix)
-    arrow::write_feather(
+    arrow::write_ipc_file(
       data.frame(body_pre = 1, body_post = 2, weight = weight),
       file.path(td, f))
   }
@@ -111,7 +111,7 @@ test_that("connection table files are checked", {
   tf <- tempfile(fileext = ".feather")
   on.exit(unlink(tf))
   expect_error(mcns_cached_connections(tf), "Cannot find")
-  arrow::write_feather(data.frame(body_pre = 1, body_post = 2), tf)
+  arrow::write_ipc_file(data.frame(body_pre = 1, body_post = 2), tf)
   expect_error(mcns_cached_connections(tf), "Cannot tell the dataset")
   expect_error(mcns_cached_connections(tf, dataset = "male-cns:v1.0"),
                "lacks columns: weight")
