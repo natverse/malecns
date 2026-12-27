@@ -69,7 +69,7 @@ if (!file.exists(infile))
     "https://storage.googleapis.com/flyem-male-cns/%s/connectome-data/flat-connectome/%s.feather",
     version, f), infile)
 
-source_table <- arrow::open_dataset(infile, format = "feather")
+source_table <- arrow::open_dataset(infile, format = "ipc")
 neurons <- mcns_neuron_list(mcns_neuprint(dataset = dataset))$bodyid
 neurons <- arrow::Array$create(neurons, type = arrow::int64())
 
