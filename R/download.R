@@ -27,12 +27,14 @@
 #'
 #'   Metadata come from neuprint and take about a minute to fetch (10 MB on
 #'   disk). Annotations for a release can still be updated in neuprint. Your copy
-#'   will not change until you use \code{refresh=TRUE}, but calling
-#'   \code{mcns_download_meta} will tell you if there is something newer. Turning a
-#'   query such as \code{"/type:LC1.*"} into body ids still uses neuprint. So do
-#'   queries that the copy cannot answer: those for a different dataset, for
-#'   bodies that are not neurons, or with \code{roiInfo=TRUE} or other extra
-#'   arguments.
+#'   will not change until you use \code{refresh=TRUE}, but you will get a warning
+#'   if there is something newer. This is checked at most once an hour for each
+#'   dataset.
+#'
+#'   Turning a query such as \code{"/type:LC1.*"} into body ids still uses
+#'   neuprint. So do queries that the copy cannot answer: those for a different
+#'   dataset, for bodies that are not neurons, or with \code{roiInfo=TRUE} or
+#'   other extra arguments.
 #'
 #' @param dataset A public release such as \code{"male-cns:v1.0"}. Defaults to
 #'   the active dataset, see \code{\link{choose_mcns_dataset}}.
@@ -76,24 +78,25 @@ mcns_download_meta <- function(
     dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
     dir=NULL, refresh=FALSE) {
   path=meta_file(mcns_data_dir(dir), dataset)
-  conn=mcns_neuprint(dataset = dataset)
   if(refresh || !file.exists(path)) {
+    conn=mcns_neuprint(dataset = dataset)
     message("Fetching metadata for all neurons in ", dataset)
+    # before the metadata, in case there is an update while they are fetched
+    last_mod=neuprint_last_mod(conn)
     meta=with_mcns(neuprint_meta_raw("where:exists(n.bodyId)", conn = conn,
                                      cache = FALSE), dataset = dataset)
     attr(meta, "dataset")=dataset
     attr(meta, "downloaded")=Sys.time()
-    attr(meta, "last_mod")=neuprint_last_mod(conn)
+    attr(meta, "last_mod")=last_mod
     tf=paste0(path, ".part")
     saveRDS(meta, tf)
     file.rename(tf, path)
     rm(list=intersect(path, ls(meta_cache)), envir = meta_cache)
+    server_checks[[dataset]]=list(time=Sys.time(), last_mod=last_mod)
   } else {
-    last_mod=try(neuprint_last_mod(conn), silent = TRUE)
-    if(is.character(last_mod) && !inherits(last_mod, "try-error") &&
-       !identical(last_mod, attr(cached_meta(path), "last_mod")))
-      message("Neuprint has been updated since this copy was made. ",
-              "Use refresh=TRUE to replace it.")
+    # always check when this function is called
+    server_checks[[dataset]]=NULL
+    check_meta_age(cached_meta(path), mcns_neuprint(dataset = dataset))
   }
   use_file("malecns.meta", path)
 }
@@ -107,6 +110,40 @@ neuprint_last_mod <- function(conn) {
   neuprintr::neuprint_datasets(conn)[[conn$dataset]][["last-mod"]]
 }
 
+# When neuprint was last checked for each dataset, and what it said
+server_checks <- new.env(parent = emptyenv())
+
+# Time of the last update in neuprint, remembered for an hour. NULL if unknown.
+recent_last_mod <- function(conn) {
+  ds=conn$dataset
+  checked=as.list(server_checks[[ds]])
+  if(!within_hour(checked$time)) {
+    checked$last_mod=tryCatch(neuprint_last_mod(conn), error = function(e) {
+      warning("Unable to check neuprint for newer metadata, so using the ",
+              "local copy for `", ds, "`.\n", conditionMessage(e), call. = FALSE)
+      NULL
+    })
+    checked$time=Sys.time()
+    server_checks[[ds]]=checked
+  }
+  checked$last_mod
+}
+
+within_hour <- function(time)
+  !is.null(time) && difftime(Sys.time(), time, units = "hours") < 1
+
+# Warn (once for each update) if neuprint is newer than the local copy
+check_meta_age <- function(meta, conn) {
+  last_mod=recent_last_mod(conn)
+  ds=conn$dataset
+  if(is.null(last_mod) || identical(last_mod, attr(meta, "last_mod")) ||
+     identical(last_mod, server_checks[[ds]]$warned))
+    return(invisible())
+  server_checks[[ds]]$warned=last_mod
+  warning("Neuprint has newer metadata for `", ds, "` than your local copy.\n",
+          "Use mcns_download_meta(refresh=TRUE) to update it.", call. = FALSE)
+}
+
 # read each file once per session
 cached_meta <- function(path) {
   if(is.null(meta_cache[[path]])) {
@@ -118,18 +155,26 @@ cached_meta <- function(path) {
   meta_cache[[path]]
 }
 
-# The whole downloaded copy, or NULL if there isn't one for this dataset
-downloaded_meta_table <- function(conn) {
+# Path to the downloaded copy, or NULL if there isn't one for this dataset
+local_meta_path <- function(dataset) {
   path=getOption("malecns.meta")
   if(is.null(path)) return(NULL)
   path=path.expand(path)
   if(dir.exists(path)) {
-    if(!grepl("^male-cns:v[0-9.]+$", conn$dataset)) return(NULL)
-    path=meta_file(path, conn$dataset)
+    if(!grepl("^male-cns:v[0-9.]+$", dataset)) return(NULL)
+    path=meta_file(path, dataset)
     if(!file.exists(path)) return(NULL)
   }
+  if(identical(attr(cached_meta(path), "dataset"), dataset)) path
+}
+
+# The whole downloaded copy, or NULL
+downloaded_meta_table <- function(conn) {
+  path=local_meta_path(conn$dataset)
+  if(is.null(path)) return(NULL)
   meta=cached_meta(path)
-  if(identical(attr(meta, "dataset"), conn$dataset)) meta
+  check_meta_age(meta, conn)
+  meta
 }
 
 # Metadata from the downloaded copy, or NULL if that cannot answer the query

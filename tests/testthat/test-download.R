@@ -1,3 +1,8 @@
+# forget earlier checks of the server
+reset_checks <- function() {
+  rm(list = ls(server_checks), envir = server_checks)
+}
+
 test_that("files are downloaded once and then used", {
   skip_if_not_installed("curl")
   td <- tempfile("dl")
@@ -60,7 +65,8 @@ test_that("downloads are checked by md5 or crc32c", {
 test_that("downloaded metadata can replace neuprint", {
   td <- tempfile("meta")
   op <- options(malecns.meta = NULL, malecns.dataset = "male-cns:v1.0")
-  on.exit({options(op); unlink(td, recursive = TRUE)})
+  on.exit({options(op); unlink(td, recursive = TRUE); reset_checks()})
+  reset_checks()
   mod <- "1"
   n <- 0
   local_mocked_bindings(
@@ -95,12 +101,12 @@ test_that("downloaded metadata can replace neuprint", {
 
   # the copy only changes on request
   mod <- "2"
-  expect_message(mcns_download_meta(dir = td), "has been updated")
+  expect_warning(suppressMessages(mcns_download_meta(dir = td)),
+                 "newer metadata")
   expect_equal(mcns_neuprint_meta(1)$version, "1")
   suppressMessages(mcns_download_meta(dir = td, refresh = TRUE))
   expect_equal(mcns_neuprint_meta(1)$version, "2")
-  msg <- capture_messages(mcns_download_meta(dir = td))
-  expect_false(any(grepl("updated", msg)))
+  expect_no_warning(suppressMessages(mcns_download_meta(dir = td)))
 
   # metadata are only used for the exact version
   v101 <- list(dataset = "male-cns:v1.0.1")
@@ -119,4 +125,68 @@ test_that("downloaded metadata can replace neuprint", {
 
   options(malecns.meta = file.path(td, "missing.rds"))
   expect_error(mcns_neuprint_meta(1), "Cannot find metadata file")
+})
+
+# A folder with metadata and connections for a tiny dataset
+local_copy <- function(td) {
+  dir.create(td)
+  meta <- data.frame(bodyid = as.character(1:3), type = letters[1:3],
+                     name = letters[1:3], superclass = "x", group = 1:3,
+                     somaSide = "L")
+  for (v in c("v1.0", "v1.0.1")) {
+    attr(meta, "dataset") <- paste0("male-cns:", v)
+    attr(meta, "last_mod") <- "1"
+    saveRDS(meta, meta_file(td, attr(meta, "dataset")))
+  }
+  arrow::write_feather(
+    data.frame(body_pre = 1, body_post = 2:3, weight = 5:6),
+    file.path(td, "connectome-weights-male-cns-v1.0-minconf-0.5.feather"))
+}
+
+test_that("neuprint is checked for newer metadata once an hour", {
+  skip_if_not_installed("arrow")
+  td <- tempfile("meta")
+  local_copy(td)
+  op <- options(malecns.meta = td, malecns.dataset = "male-cns:v1.0")
+  on.exit({options(op); unlink(td, recursive = TRUE); reset_checks()})
+  reset_checks()
+  mod <- "1"
+  n <- 0
+  local_mocked_bindings(
+    mcns_neuprint = function(dataset = "male-cns:v1.0") list(dataset = dataset),
+    neuprint_last_mod = function(conn) {
+      n <<- n + 1
+      if (is.null(mod)) stop("Timeout was reached")
+      mod
+    })
+  local_mocked_bindings(manc_ids = function(ids, ...) ids, .package = "malevnc")
+  hour_passes <- function(ds = "male-cns:v1.0") {
+    server_checks[[ds]]$time <- Sys.time() - 3601
+  }
+  expect_no_warning(for (i in 1:3) mcns_neuprint_meta(1))
+  expect_equal(n, 1)
+  # each dataset has its own check
+  mcns_neuprint_meta(1, conn = list(dataset = "male-cns:v1.0.1"))
+  mcns_neuprint_meta(1, conn = list(dataset = "male-cns:v1.0.1"))
+  expect_equal(n, 2)
+
+  # the copy is still used after a warning, given once for each update
+  mod <- "2"
+  expect_no_warning(mcns_neuprint_meta(1))
+  hour_passes()
+  expect_warning(m <- mcns_neuprint_meta(1), "newer metadata for `male-cns:v1.0`")
+  expect_equal(m$type, "a")
+  hour_passes()
+  expect_no_warning(mcns_neuprint_meta(1))
+  expect_equal(n, 4)
+  mod <- "3"
+  hour_passes()
+  expect_warning(mcns_neuprint_meta(1), "newer metadata")
+
+  # login still works but the check does not
+  mod <- NULL
+  hour_passes()
+  expect_warning(m <- mcns_neuprint_meta(2), "Unable to check.*\nTimeout")
+  expect_equal(m$type, "b")
+  expect_no_warning(mcns_neuprint_meta(2))
 })
