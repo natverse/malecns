@@ -123,8 +123,8 @@ head(mbons)
 #> # A tibble: 6 × 49
 #>   bodyid birthtime celltype_predicted_nt celltype_predicted_nt_confidence
 #>    <dbl> <chr>     <chr>                                            <dbl>
-#> 1 520151 early     glutamate                                        0.713
-#> 2  10013 early     glutamate                                        0.713
+#> 1  10013 early     glutamate                                        0.713
+#> 2 520151 early     glutamate                                        0.713
 #> 3 522749 early     glutamate                                        0.740
 #> 4 522444 early     glutamate                                        0.740
 #> 5 519373 early     glutamate                                        0.767

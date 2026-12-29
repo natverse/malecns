@@ -72,6 +72,12 @@ faster than these other two calls. Compared with
 it does not produce a stable set of columns, only returning those that
 exist for the given query ids.
 
+Clio only has the original version of each public release. So for
+`male-cns:v1.0.1`, which is the same segmentation with updated metadata,
+you will get the annotations for `male-cns:v1.0`. Use
+[`mcns_neuprint_meta`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
+for the updated metadata.
+
 ## See also
 
 Other annotations:

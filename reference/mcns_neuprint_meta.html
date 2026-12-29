@@ -116,6 +116,7 @@ datasets). See details.</p></dd>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># fetch metatada for all bodies in neuprint</span></span></span>
 <span class="r-in"><span><span class="va">mnm</span><span class="op">=</span><span class="fu">mcns_neuprint_meta</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in expand_dvid_nodes(nodes):</span> Unable to identify some DVID nodes:29c6e23d5dc9493ea8032a875ac1a891</span>
 <span class="r-in"><span><span class="co"># fetch metadata for all bodies with a somaLocation</span></span></span>
 <span class="r-in"><span><span class="va">mnm.soma</span><span class="op">=</span><span class="fu">mcns_neuprint_meta</span><span class="op">(</span><span class="st">"where:exists(n.somaLocation)"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
@@ -125,276 +126,276 @@ datasets). See details.</p></dd>
 <span class="r-in"><span><span class="co"># neurons without a superclass but quite a few synapses</span></span></span>
 <span class="r-in"><span><span class="va">mnm.nc</span><span class="op">=</span><span class="fu">mcns_neuprint_meta</span><span class="op">(</span><span class="st">"where:NOT exists(n.superclass) AND n.synweight&gt;2000"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">mnm.nc</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">synweight</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       bodyid post pre downstream upstream synweight assignedOlHex1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     519161 2401 322       2717     2401      5118             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     555297  253 632       4061      253      4314             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     806539  202 447       3169      202      3371             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4      73540  332 322       3016      332      3348             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     926152 1134 321       2087     1134      3221             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     956675   55 421       3139       55      3194             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7      92244 1753 222       1426     1753      3179             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8     942401  351 465       2705      351      3056             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9     955927  163 401       2644      163      2807             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10    104626   55 318       2732       55      2787             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11    559672 1395 247       1385     1395      2780             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12    110922   62 267       2640       62      2702             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13    114076  150 300       2529      150      2679             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 516174168  128 319       2472      128      2600             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15    959135   71 364       2507       71      2578             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16    955615  450 382       2109      450      2559             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17    118423  101 260       2443      101      2544             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18    147605 1180 183       1207     1180      2387             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19    956674  868 281       1506      868      2374             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20    954995  399 305       1971      399      2370             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21    555267   64 289       2300       64      2364             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22    210839   70 268       2294       70      2364             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23    908376   26 235       2318       26      2344             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24    809279  107 279       2117      107      2224             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25    810259   74 256       2039       74      2113             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26    544325  238 254       1820      238      2058             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27    147742  257 204       1790      257      2047             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28    903906   52 327       1983       52      2035             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29    946550  949 128       1067      949      2016             NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    assignedOlHex2 flywireType group          name somaSide      statusLabel</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1              NA        &lt;NA&gt;    NA KC_L_fragment        L           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;  Orphan-artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;       PRT Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;  Orphan-artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;             &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;  Orphan-artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9              NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;             &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Anchor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Anchor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;       PRT Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;             &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;             &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt; Partially traced</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;             &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;       PRT Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;  Orphan-artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;  Orphan-artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;  Orphan-artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt; RT Hard to trace</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;  Orphan-artifact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29             NA        &lt;NA&gt;    NA          &lt;NA&gt;     &lt;NA&gt;           Orphan</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    superclass type vfbId hemibrainType itoleeHl supertype birthtime mancBodyid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;     153319</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;      11325</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9        &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;      16226</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;      29891</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;      &lt;NA&gt;      &lt;NA&gt;         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    mancGroup mancType subclass synonyms class rootSide somaNeuromere trumanHl</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9         NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;        R          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    dimorphism matchingNotes entryNerve mancSerial mcnsSerial serialMotif fruDsx</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9        &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26       &lt;NA&gt;          &lt;NA&gt;       aPhN         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;         NA         NA        &lt;NA&gt;   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    exitNerve receptorType somaLocation tosomaLocation status totalNtPredictions</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                322</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                632</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                447</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Traced                322</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                321</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt;   &lt;NA&gt;                421</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                222</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                465</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9       &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt;   &lt;NA&gt;                401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Anchor                318</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                247</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Anchor                267</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                300</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Traced                319</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt;   &lt;NA&gt;                364</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt;   &lt;NA&gt;                382</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                260</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                183</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Anchor                281</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt;   &lt;NA&gt;                305</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                289</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Traced                268</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                235</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                279</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                256</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Traced                254</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                204</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                327</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;           &lt;NA&gt; Orphan                128</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    predictedNtConfidence   predictedNt celltypeTotalNtPredictions</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1              0.6559249          gaba                        322</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2              0.8826958 acetylcholine                        632</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3              0.9682381 acetylcholine                        447</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4              0.6700611          gaba                        322</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5              0.8886508          gaba                        321</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6              0.9747327 acetylcholine                        421</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7              0.8789046          gaba                        222</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8              0.8518127 acetylcholine                        465</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9              0.9723195 acetylcholine                        401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10             0.8460507          gaba                        318</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11             0.5412279          gaba                        247</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12             0.8841251 acetylcholine                        267</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13             0.9682552 acetylcholine                        300</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14             0.6037433 acetylcholine                        319</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15             0.8917006          gaba                        364</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16             0.7437765 acetylcholine                        382</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17             0.8141996     glutamate                        260</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18             0.8817557          gaba                        183</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19             0.9643800 acetylcholine                        281</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20             0.9683674 acetylcholine                        305</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21             0.8532007          gaba                        289</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22             0.8228081 acetylcholine                        268</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23             0.8041351          gaba                        235</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24             0.9712642 acetylcholine                        279</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25             0.8590619          gaba                        256</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26             0.8078946     glutamate                        254</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27             0.9367103 acetylcholine                        204</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28             0.9747327 acetylcholine                        327</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29             0.8357252          gaba                        128</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    celltypePredictedNt celltypePredictedNtConfidence   consensusNt    voxels</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1              unclear                            NA          gaba 278587841</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2              unclear                            NA acetylcholine 191409375</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3              unclear                            NA acetylcholine 204307113</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4              unclear                            NA          gaba 164637153</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5              unclear                            NA          gaba 833342245</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6              unclear                            NA acetylcholine 217610342</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7              unclear                            NA          gaba 172460933</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8              unclear                            NA acetylcholine 244236620</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9              unclear                            NA acetylcholine 291166682</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10             unclear                            NA          gaba 118200619</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11             unclear                            NA          gaba 139035186</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12             unclear                            NA acetylcholine 130934995</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13             unclear                            NA acetylcholine 127874261</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14             unclear                            NA acetylcholine 148541348</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15             unclear                            NA          gaba 254091464</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16             unclear                            NA acetylcholine 142895359</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17             unclear                            NA     glutamate 115617311</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18             unclear                            NA          gaba 118445955</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19             unclear                            NA acetylcholine 389656375</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20             unclear                            NA acetylcholine 309045905</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21             unclear                            NA          gaba 135641183</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22             unclear                            NA acetylcholine  66258699</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23             unclear                            NA          gaba 115459022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24             unclear                            NA acetylcholine 229596508</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25             unclear                            NA          gaba 230638948</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26             unclear                            NA     glutamate  93097711</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27             unclear                            NA acetylcholine  88932916</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28             unclear                            NA acetylcholine 176044266</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29             unclear                            NA          gaba 129131037</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    locationType  soma</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9            NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28           NA FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29           NA FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       bodyid post pre downstream upstream synweight axonIn dendriteIn axonOut</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     519161 2401 322       2717     2401      5118      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     555297  253 632       4061      253      4314      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     806539  202 447       3169      202      3371      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      73540  332 322       3016      332      3348      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     926152 1134 321       2087     1134      3221      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     956675   55 421       3139       55      3194      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7      92244 1753 222       1426     1753      3179      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     942401  351 465       2705      351      3056      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     955927  163 401       2644      163      2807      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    104626   55 318       2732       55      2787      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    559672 1395 247       1385     1395      2780      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    110922   62 267       2640       62      2702      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13    114076  150 300       2529      150      2679      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 516174168  128 319       2472      128      2600      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15    959135   71 364       2507       71      2578      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16    955615  450 382       2109      450      2559      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17    118423  101 260       2443      101      2544      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18    147605 1180 183       1207     1180      2387      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19    956674  868 281       1506      868      2374      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20    954995  399 305       1971      399      2370      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21    555267   64 289       2300       64      2364      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22    210839   70 268       2294       70      2364      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23    908376   26 235       2318       26      2344      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24    809279  107 279       2117      107      2224      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25    810259   74 256       2039       74      2113      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26    544325  238 254       1820      238      2058      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27    147742  257 204       1790      257      2047      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28    903906   52 327       1983       52      2035      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29    946550  949 128       1067      949      2016      0          0       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    dendriteOut assignedOlHex1 assignedOlHex2 flywireType group          name</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            0             NA             NA        &lt;NA&gt;    NA KC_L_fragment</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9            0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29           0             NA             NA        &lt;NA&gt;    NA          &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    somaSide      statusLabel superclass type vfbId hemibrainType itoleeHl</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         L           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      &lt;NA&gt;  Orphan-artifact       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      &lt;NA&gt;       PRT Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      &lt;NA&gt;  Orphan-artifact       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6      &lt;NA&gt;             &lt;NA&gt;       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7      &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8      &lt;NA&gt;  Orphan-artifact       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9      &lt;NA&gt;             &lt;NA&gt;       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10     &lt;NA&gt;           Anchor       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11     &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12     &lt;NA&gt;           Anchor       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13     &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14     &lt;NA&gt;       PRT Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15     &lt;NA&gt;             &lt;NA&gt;       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16     &lt;NA&gt;             &lt;NA&gt;       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17     &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18     &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19     &lt;NA&gt; Partially traced       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20     &lt;NA&gt;             &lt;NA&gt;       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21     &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22     &lt;NA&gt;       PRT Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23     &lt;NA&gt;  Orphan-artifact       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24     &lt;NA&gt;  Orphan-artifact       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25     &lt;NA&gt;  Orphan-artifact       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26     &lt;NA&gt; RT Hard to trace       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27     &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28     &lt;NA&gt;  Orphan-artifact       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29     &lt;NA&gt;           Orphan       &lt;NA&gt; &lt;NA&gt;  &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    supertype birthtime mancBodyid mancGroup mancType subclass synonyms class</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       &lt;NA&gt;      &lt;NA&gt;     153319        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       &lt;NA&gt;      &lt;NA&gt;      11325        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7       &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8       &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9       &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24      &lt;NA&gt;      &lt;NA&gt;      16226        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25      &lt;NA&gt;      &lt;NA&gt;      29891        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29      &lt;NA&gt;      &lt;NA&gt;         NA        NA     &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;  &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    rootSide somaNeuromere trumanHl dimorphism matchingNotes entryNerve</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9      &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26        R          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       aPhN</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29     &lt;NA&gt;          &lt;NA&gt;     &lt;NA&gt;       &lt;NA&gt;          &lt;NA&gt;       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    mancSerial mcnsSerial serialMotif fruDsx exitNerve receptorType somaLocation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9          NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29         NA         NA        &lt;NA&gt;   &lt;NA&gt;      &lt;NA&gt;         &lt;NA&gt;         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    tosomaLocation status totalNtPredictions predictedNtConfidence   predictedNt</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            &lt;NA&gt; Orphan                322             0.6559249          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            &lt;NA&gt; Orphan                632             0.8826986 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            &lt;NA&gt; Orphan                447             0.9682413 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            &lt;NA&gt; Traced                322             0.6700611          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5            &lt;NA&gt; Orphan                321             0.8886508          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6            &lt;NA&gt;   &lt;NA&gt;                421             0.9747359 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7            &lt;NA&gt; Orphan                222             0.8789046          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8            &lt;NA&gt; Orphan                465             0.8518154 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9            &lt;NA&gt;   &lt;NA&gt;                401             0.9723226 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10           &lt;NA&gt; Anchor                318             0.8460507          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11           &lt;NA&gt; Orphan                247             0.5412279          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12           &lt;NA&gt; Anchor                267             0.8841279 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13           &lt;NA&gt; Orphan                300             0.9682583 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14           &lt;NA&gt; Traced                319             0.6037450 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15           &lt;NA&gt;   &lt;NA&gt;                364             0.8917006          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16           &lt;NA&gt;   &lt;NA&gt;                382             0.7437788 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17           &lt;NA&gt; Orphan                260             0.8141996     glutamate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18           &lt;NA&gt; Orphan                183             0.8817557          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19           &lt;NA&gt; Anchor                281             0.9643832 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20           &lt;NA&gt;   &lt;NA&gt;                305             0.9683706 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21           &lt;NA&gt; Orphan                289             0.8532007          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22           &lt;NA&gt; Traced                268             0.8228106 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23           &lt;NA&gt; Orphan                235             0.8041351          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24           &lt;NA&gt; Orphan                279             0.9712674 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25           &lt;NA&gt; Orphan                256             0.8590619          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26           &lt;NA&gt; Traced                254             0.8078946     glutamate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27           &lt;NA&gt; Orphan                204             0.9367133 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28           &lt;NA&gt; Orphan                327             0.9747359 acetylcholine</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29           &lt;NA&gt; Orphan                128             0.8357252          gaba</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    celltypeTotalNtPredictions celltypePredictedNt celltypePredictedNtConfidence</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                         322             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                         632             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                         447             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                         322             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                         321             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                         421             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                         222             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                         465             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                         401             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                        318             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                        247             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                        267             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                        300             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                        319             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                        364             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                        382             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17                        260             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18                        183             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19                        281             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                        305             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                        289             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22                        268             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23                        235             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24                        279             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25                        256             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26                        254             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27                        204             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28                        327             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29                        128             unclear                            NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      consensusNt    voxels  soma</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1           gaba 278587841 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  acetylcholine 191409375 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  acetylcholine 204307113 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4           gaba 164637153 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5           gaba 833342245 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  acetylcholine 217610342 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7           gaba 172460933 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  acetylcholine 244236620 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  acetylcholine 291166682 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10          gaba 118200619 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11          gaba 139035186 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 acetylcholine 130934995 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 acetylcholine 127874261 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 acetylcholine 148541348 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15          gaba 254091464 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 acetylcholine 142895359 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17     glutamate 115617311 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18          gaba 118445955 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 acetylcholine 389656375 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 acetylcholine 309045905 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21          gaba 135641183 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22 acetylcholine  66258699 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23          gaba 115459022 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24 acetylcholine 229596508 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25          gaba 230638948 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26     glutamate  93097711 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27 acetylcholine  88932916 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28 acetylcholine 176044266 FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29          gaba 129131037 FALSE</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># Which neurons don't have a superclass, but possibly should</span></span></span>
@@ -417,7 +418,7 @@ datasets). See details.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 14        Roughly traced    1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 15        Sensory Anchor   78</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 16           Soma Anchor  193</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17                  &lt;NA&gt;  168</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17                  &lt;NA&gt;  171</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># neurons that are RT or PRT should probably have a superclass</span></span></span>
 <span class="r-in"><span><span class="va">mnm.nscprt</span><span class="op">=</span><span class="fu">mcns_neuprint_meta</span><span class="op">(</span><span class="st">"where:NOT exists(n.superclass) AND n.statusLabel CONTAINS 'Roughly'"</span><span class="op">)</span></span></span>

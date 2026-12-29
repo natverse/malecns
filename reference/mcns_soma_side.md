@@ -67,8 +67,8 @@ Other annotations:
 ``` r
 # \donttest{
 mcns_soma_side('/LAL04.*')
-#>  [1] "R" "L" "R" "L" "R" "L" "L" "R" "L" "R" "R" "L" "R" "L" "L" "R" "R" "L" "R"
-#> [20] "L" "R" "L" "L" "L" "R" "R" "L" "L" "L" "R" "R" "R" "R" "L"
+#>  [1] "R" "L" "R" "L" "L" "L" "R" "R" "L" "R" "R" "L" "L" "R" "L" "R" "R" "L" "R"
+#> [20] "L" "R" "L" "L" "L" "R" "L" "R" "L" "R" "L" "R" "R" "R" "L"
 # }
 if (FALSE) { # \dontrun{
 # All neurons with a type

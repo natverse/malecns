@@ -16,11 +16,11 @@ the male vnc dataset. *To switch the default malecns dataset please see
 ``` r
 with_mcns(
   expr,
-  dataset = getOption("malecns.dataset", default = "male-cns:v1.0")
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0.1")
 )
 
 choose_mcns(
-  dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0.1"),
   set = TRUE,
   use_clio = NA
 )
@@ -35,9 +35,9 @@ choose_mcns(
 
 - dataset:
 
-  The name of the dataset, e.g. `male-cns:v1.0`, `male-cns:v1.0.1`, or
-  `CNS`. A third number in the version means that the metadata have been
-  updated, but the segmentation has not changed.
+  The name of the dataset, e.g. `male-cns:v1.0.1` or `CNS`. A third
+  number in the version means that the metadata have been updated, but
+  the segmentation has not changed.
 
 - set:
 
@@ -73,7 +73,7 @@ with_mcns(malevnc::manc_dvid_node(type = 'clio'))
 # \donttest{
 # This should work for both clio and neuprint calls, here clio:
 # this body was typed after the v1.0 snapshot
-with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0")
+with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0.1")
 #> Error in clio_auth(): Clio/Google auth failure. Do you have access rights to VNC clio?
 #> Try specifying the email linked to clio in a call to `clio_auth` or setting `options(malevnc.clio_email)`!
 with_mcns(mcns_body_annotations(194965), dataset = "CNS")

@@ -32,7 +32,8 @@ mcns_scene(
   Optional node specifier e.g. `"neutu", "neuprint"`. The default is to
   use the latest neutu node since the malecns node specified in Clio is
   rarely updated and nodes are used for longer periods compared with the
-  male vnc.
+  male vnc. Ignored for public releases such as `male-cns:v1.0.1`, which
+  have a fixed segmentation.
 
 ## Value
 
@@ -42,7 +43,8 @@ character vector containing URL
 
 ``` r
 if (FALSE) { # \dontrun{
-mcns_scene(4060524874, open=TRUE, node='neuprint')
-
+mcns_scene("DNa02", open=TRUE)
+# production dataset
+mcns_scene(4060524874, open=TRUE, dataset="CNS", node='neuprint')
 } # }
 ```

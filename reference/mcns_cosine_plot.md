@@ -106,7 +106,7 @@ invisibly including the row and column dendrograms.
 # \donttest{
 # cosine clustering based on grouped output partners (mainly DNs right now)
 r=mcns_cosine_plot("/name:LAL.+", partners='out', group=TRUE)
-#> Warning: Dropping: 94/24280 neurons representing 1658/866555 synapses due to missing ids!
+#> Warning: Dropping: 97/24409 neurons representing 1728/870765 synapses due to missing ids!
 #> Warning: diag(V) has non-positive or non-finite entries; finite result is doubtful
 
 # }

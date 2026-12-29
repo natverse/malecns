@@ -129,7 +129,7 @@ mcns_connection_table('DNa02', partners = 'out', roi='CentralBrain') %>% head()
 #>    group        superclass somaSide
 #> 1  11158 descending_neuron        R
 #> 2  13165      cb_intrinsic        R
-#> 3     NA      cb_intrinsic        R
+#> 3  10101      cb_intrinsic        R
 #> 4  11158 descending_neuron        L
 #> 5  13165      cb_intrinsic        R
 #> 6 519896 descending_neuron        L

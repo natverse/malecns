@@ -116,7 +116,7 @@ If you need to update your malecns install, I recommend:
 
 ## Production access
 
-The default dataset is a public read only snapshot, `male-cns:v1.0`.
+The default dataset is a public read only snapshot, `male-cns:v1.0.1`.
 Collaborators working on (what at this point will only be minor) updates
 to the read/write production dataset will need neuprint authentication
 as above. They will also need Clio authentication and user configuration
@@ -127,7 +127,7 @@ To switch between datasets in the current session use
 
     choose_mcns_dataset("CNS")
     mcns_body_annotations(194965)
-    choose_mcns_dataset("male-cns:v1.0")
+    choose_mcns_dataset("male-cns:v1.0.1")
     mcns_body_annotations(194965)
 
 You can also permanently set

@@ -11,14 +11,14 @@ directly.
 ## Usage
 
 ``` r
-choose_mcns_dataset(dataset = "male-cns:v1.0")
+choose_mcns_dataset(dataset = "male-cns:v1.0.1")
 ```
 
 ## Arguments
 
 - dataset:
 
-  The name of the dataset. Defaults to the public `male-cns:v1.0`
+  The name of the dataset. Defaults to the public `male-cns:v1.0.1`
   release, but e.g. `CNS` accesses the private production version used
   to collect any fixes.
 
@@ -33,9 +33,9 @@ Other malecns-package:
 
 ``` r
 if (FALSE) { # \dontrun{
-# use the v1.0 snapshot for the rest of this R session
-choose_mcns_dataset("male-cns:v1.0")
 # use production for the rest of this R session
 choose_mcns_dataset("CNS")
+# go back to the public release
+choose_mcns_dataset("male-cns:v1.0.1")
 } # }
 ```

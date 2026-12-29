@@ -2,6 +2,20 @@
 
 ## malecns (development version)
 
+- Default dataset is now `male-cns:v1.0.1` (previously `male-cns:v1.0`).
+  It has updated metadata, including changes to some cell types, but the
+  segmentation and connections are the same. You need this version of
+  malecns for neuprint queries, since the public neuprint server no
+  longer has `male-cns:v1.0`.
+- [`mcns_scene()`](https://natverse.org/malecns/reference/mcns_scene.md)
+  now works with the public releases, including the default dataset.
+  Previously it gave an error for anything except `CNS`.
+- [`mcns_body_annotations()`](https://natverse.org/malecns/reference/mcns_body_annotations.md)
+  works with `male-cns:v1.0.1`, but returns annotations for
+  `male-cns:v1.0`, since that is what Clio has. Use
+  [`mcns_neuprint_meta()`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
+  for the updated metadata.
+- `read_mcns_meshes(type = "small")` now works with the public releases.
 - New `malecns.connections` option lets another package supply the
   connectivity used by
   [`mcns_connection_table()`](https://natverse.org/malecns/reference/mcns_connection_table.md)
@@ -32,10 +46,7 @@
   [`mcns_connection_table()`](https://natverse.org/malecns/reference/mcns_connection_table.md)
   use these local files, with a warning, when neuprint cannot be
   reached.
-- `male-cns:v1.0.1` can now be used without Clio authentication,
-  e.g. `choose_mcns_dataset("male-cns:v1.0.1")`. It has updated metadata
-  but the same segmentation as `male-cns:v1.0`, which is still the
-  default.
+- `male-cns:v1.0.1` can now be used without Clio authentication.
 - New
   [`mcns_synapse_data()`](https://natverse.org/malecns/reference/mcns_synapse_data.md)
   gives access to every synapse between neurons as a lazy table for use

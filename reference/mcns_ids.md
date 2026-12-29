@@ -48,9 +48,9 @@ mcns_ids(
 
 - dataset:
 
-  The name of the dataset, e.g. `male-cns:v1.0`, `male-cns:v1.0.1`, or
-  `CNS`. A third number in the version means that the metadata have been
-  updated, but the segmentation has not changed.
+  The name of the dataset, e.g. `male-cns:v1.0.1` or `CNS`. A third
+  number in the version means that the metadata have been updated, but
+  the segmentation has not changed.
 
 ## Value
 
@@ -62,11 +62,11 @@ A vector of numeric ids with mode determined by `as_character` and
 ``` r
 # exact matches for cell types
 mcns_ids("DA2_lPN")
-#>  [1] "18776" "20105" "19339" "26423" "23958" "21876" "34301" "18416" "20995"
-#> [10] "20311"
+#>  [1] "18776" "20105" "19339" "26423" "21876" "18416" "20995" "23958" "20311"
+#> [10] "34301"
 mcns_ids("DA2_lPN", integer64=TRUE)
 #> integer64
-#>  [1] 18776 20105 19339 26423 23958 21876 34301 18416 20995 20311
+#>  [1] 18776 20105 19339 26423 21876 18416 20995 23958 20311 34301
 # You can also do more complex queries using regular expressions
 mcns_ids("/VL2a.+")
 #> [1] "10039" "10134" "22977" "22224" "33165" "32815" "52616" "25927"

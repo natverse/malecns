@@ -138,11 +138,11 @@
 <div class="section level2">
 <h2 id="production-access">Production access<a class="anchor" aria-label="anchor" href="#production-access"></a>
 </h2>
-<p>The default dataset is a public read only snapshot, <code>male-cns:v1.0</code>. Collaborators working on (what at this point will only be minor) updates to the read/write production dataset will need neuprint authentication as above. They will also need Clio authentication and user configuration as below.</p>
+<p>The default dataset is a public read only snapshot, <code>male-cns:v1.0.1</code>. Collaborators working on (what at this point will only be minor) updates to the read/write production dataset will need neuprint authentication as above. They will also need Clio authentication and user configuration as below.</p>
 <p>To switch between datasets in the current session use <code><a href="reference/choose_mcns_dataset.html">choose_mcns_dataset()</a></code></p>
 <pre><code><span><span class="fu"><a href="reference/choose_mcns_dataset.html">choose_mcns_dataset</a></span><span class="op">(</span><span class="st">"CNS"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/mcns_body_annotations.html">mcns_body_annotations</a></span><span class="op">(</span><span class="fl">194965</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/choose_mcns_dataset.html">choose_mcns_dataset</a></span><span class="op">(</span><span class="st">"male-cns:v1.0"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/choose_mcns_dataset.html">choose_mcns_dataset</a></span><span class="op">(</span><span class="st">"male-cns:v1.0.1"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/mcns_body_annotations.html">mcns_body_annotations</a></span><span class="op">(</span><span class="fl">194965</span><span class="op">)</span></span></code></pre>
 <p>You can also permanently set</p>
 <pre><code><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>malecns.dataset <span class="op">=</span> <span class="st">'CNS'</span><span class="op">)</span></span></code></pre>

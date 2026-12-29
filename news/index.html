@@ -34,14 +34,21 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="malecns-development-version">malecns (development version)<a class="anchor" aria-label="anchor" href="#malecns-development-version"></a></h2>
-<ul><li>New <code>malecns.connections</code> option lets another package supply the connectivity used by <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> and <code><a href="../reference/mcns_cosine_plot.html">mcns_cosine_plot()</a></code>. The default is unchanged. See <code><a href="../reference/mcns_connection_fun.html">mcns_connection_fun()</a></code>.</li>
+<ul><li>Default dataset is now <code>male-cns:v1.0.1</code> (previously <code>male-cns:v1.0</code>). It has updated metadata, including changes to some cell types, but the segmentation and connections are the same. You need this version of malecns for neuprint queries, since the public neuprint server no longer has <code>male-cns:v1.0</code>.</li>
+<li>
+<code><a href="../reference/mcns_scene.html">mcns_scene()</a></code> now works with the public releases, including the default dataset. Previously it gave an error for anything except <code>CNS</code>.</li>
+<li>
+<code><a href="../reference/mcns_body_annotations.html">mcns_body_annotations()</a></code> works with <code>male-cns:v1.0.1</code>, but returns annotations for <code>male-cns:v1.0</code>, since that is what Clio has. Use <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> for the updated metadata.</li>
+<li>
+<code>read_mcns_meshes(type = "small")</code> now works with the public releases.</li>
+<li>New <code>malecns.connections</code> option lets another package supply the connectivity used by <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> and <code><a href="../reference/mcns_cosine_plot.html">mcns_cosine_plot()</a></code>. The default is unchanged. See <code><a href="../reference/mcns_connection_fun.html">mcns_connection_fun()</a></code>.</li>
 <li>The <code>malecns.connections</code> option can also be the path to a connection table downloaded from <a href="https://male-cns.janelia.org/download/" class="external-link uri">https://male-cns.janelia.org/download/</a>, or a folder with tables for more than one release. Results are the same as from neuprint, but large queries are much faster. See <code><a href="../reference/mcns_cached_connections.html">mcns_cached_connections()</a></code>.</li>
 <li>New <code><a href="../reference/mcns_download_connections.html">mcns_download_connections()</a></code> downloads the connection table for a public release and starts using it.</li>
 <li>New <code><a href="../reference/mcns_download_connections.html">mcns_download_meta()</a></code> keeps a local copy of the metadata for all neurons in a public release. <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> then uses it, giving faster queries whose results only change when you refresh the copy. Partner names and types from a downloaded connection table use the same copy. You will be warned if neuprint has something newer, which is checked at most once an hour.</li>
 <li>
 <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> and <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> use these local files, with a warning, when neuprint cannot be reached.</li>
 <li>
-<code>male-cns:v1.0.1</code> can now be used without Clio authentication, e.g. <code>choose_mcns_dataset("male-cns:v1.0.1")</code>. It has updated metadata but the same segmentation as <code>male-cns:v1.0</code>, which is still the default.</li>
+<code>male-cns:v1.0.1</code> can now be used without Clio authentication.</li>
 <li>New <code><a href="../reference/mcns_synapse_data.html">mcns_synapse_data()</a></code> gives access to every synapse between neurons as a lazy table for use with dplyr. This needs a local copy of the synapse table, which you can get with <code><a href="../reference/mcns_download_connections.html">mcns_download_synapses()</a></code>. <code><a href="../reference/mcns_synapses_in_mesh.html">mcns_synapses_in_mesh()</a></code> finds the synapses inside a mesh.</li>
 </ul></div>
     <div class="section level2">
