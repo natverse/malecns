@@ -69,7 +69,7 @@
 #' mcns_synapse_data()
 #' }
 mcns_download_connections <- function(
-    dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
+    dataset=getOption("malecns.dataset", default = "male-cns:v1.0.1"),
     dir=NULL) {
   version=release_version(dataset)
   dir=mcns_data_dir(dir)
@@ -87,7 +87,7 @@ mcns_download_connections <- function(
 #' @rdname mcns_download_connections
 #' @export
 mcns_download_synapses <- function(
-    dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
+    dataset=getOption("malecns.dataset", default = "male-cns:v1.0.1"),
     dir=NULL, refresh=FALSE) {
   # one table for each segmentation, e.g. v1.0 for v1.0.1
   version=release_version(sub(patch_version, "\\1", dataset))
@@ -110,7 +110,7 @@ mcns_download_synapses <- function(
 #' @rdname mcns_download_connections
 #' @export
 mcns_download_meta <- function(
-    dataset=getOption("malecns.dataset", default = "male-cns:v1.0"),
+    dataset=getOption("malecns.dataset", default = "male-cns:v1.0.1"),
     dir=NULL, refresh=FALSE) {
   path=meta_file(mcns_data_dir(dir), dataset)
   if(refresh || !file.exists(path)) {
@@ -184,7 +184,7 @@ check_meta_age <- function(meta, conn) {
 # dataset, warn and return an object that only has the name of the dataset.
 neuprint_or_local <- function(dataset=NULL, local=NULL) {
   if(is.null(dataset))
-    dataset=tolower(getOption("malecns.dataset", default = "male-cns:v1.0"))
+    dataset=tolower(getOption("malecns.dataset", default = "male-cns:v1.0.1"))
   tryCatch(mcns_neuprint(dataset = dataset), error = function(e) {
     if(is.null(local)) local=!is.null(local_meta_path(dataset))
     if(!local) stop(e)

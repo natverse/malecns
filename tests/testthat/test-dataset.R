@@ -42,12 +42,24 @@ test_that("can pull body annotations from v1.0 dataset", {
   expect_true("superclass" %in% names(res))
 })
 
-test_that("can pull neuprint metadata from v1.0 dataset", {
+test_that("can pull neuprint metadata from v1.0.1 dataset", {
   res <- with_mcns(
     mcns_neuprint_meta("/LAL04[12]"),
-    dataset = "male-cns:v1.0"
+    dataset = "male-cns:v1.0.1"
   )
   expect_s3_class(res, "data.frame")
   expect_gt(nrow(res), 0)
   expect_true("bodyid" %in% names(res))
+})
+
+test_that("the default dataset is v1.0.1", {
+  op <- options(malecns.dataset = NULL)
+  on.exit(options(op))
+  expect_equal(choose_mcns(set = FALSE)$malevnc.dataset, "male-cns:v1.0.1")
+  suppressMessages(.onLoad())
+  expect_equal(getOption("malecns.dataset"), "male-cns:v1.0.1")
+  # an earlier choice is kept
+  options(malecns.dataset = "male-cns:v1.0")
+  suppressMessages(.onLoad())
+  expect_equal(getOption("malecns.dataset"), "male-cns:v1.0")
 })

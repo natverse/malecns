@@ -12,9 +12,9 @@
 #'
 #' @param expr An expression involving malecns/malevnc functions to evaluate
 #'   with the specified autosegmentation. .
-#' @param dataset The name of the dataset, e.g. \code{male-cns:v1.0},
-#'   \code{male-cns:v1.0.1}, or \code{CNS}. A third number in the version means
-#'   that the metadata have been updated, but the segmentation has not changed.
+#' @param dataset The name of the dataset, e.g. \code{male-cns:v1.0.1} or
+#'   \code{CNS}. A third number in the version means that the metadata have been
+#'   updated, but the segmentation has not changed.
 #' @family malecns-package
 #' @export
 #' @examples
@@ -24,11 +24,11 @@
 #' \donttest{
 #' # This should work for both clio and neuprint calls, here clio:
 #' # this body was typed after the v1.0 snapshot
-#' with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0")
+#' with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0.1")
 #' with_mcns(mcns_body_annotations(194965), dataset = "CNS")
 #' }
 with_mcns <- function(expr, dataset=getOption("malecns.dataset",
-                                              default = "male-cns:v1.0")) {
+                                              default = "male-cns:v1.0.1")) {
   oldop <- choose_mcns(dataset)
   on.exit(options(oldop))
   oldop2 <- choose_mcns_dataset(dataset)
@@ -42,7 +42,7 @@ public_releases <- c("male-cns:v0.9", "male-cns:v1.0", "male-cns:v1.0.1")
 #' Switch the default dataset for \code{mcns_*} functions
 #'
 #' @param dataset The name of the dataset. Defaults to the public
-#'   \code{male-cns:v1.0} release, but e.g. \code{CNS} accesses the private
+#'   \code{male-cns:v1.0.1} release, but e.g. \code{CNS} accesses the private
 #'   production version used to collect any fixes.
 #' @family malecns-package
 #' @export
@@ -54,12 +54,12 @@ public_releases <- c("male-cns:v0.9", "male-cns:v1.0", "male-cns:v1.0.1")
 #'
 #' @examples
 #' \dontrun{
-#' # use the v1.0 snapshot for the rest of this R session
-#' choose_mcns_dataset("male-cns:v1.0")
 #' # use production for the rest of this R session
 #' choose_mcns_dataset("CNS")
+#' # go back to the public release
+#' choose_mcns_dataset("male-cns:v1.0.1")
 #' }
-choose_mcns_dataset <- function(dataset='male-cns:v1.0') {
+choose_mcns_dataset <- function(dataset='male-cns:v1.0.1') {
   if(dataset=='cns') {
     dataset='CNS'
   }
@@ -84,7 +84,7 @@ choose_mcns_dataset <- function(dataset='male-cns:v1.0') {
 #'   \code{with_mcns} function to do this temporarily unless you have no
 #'   intention of using the male vnc dataset. \emph{To switch the default
 #'   malecns dataset please see \code{choose_mcns_dataset}}.
-choose_mcns <- function(dataset=getOption("malecns.dataset", default = 'male-cns:v1.0'), set=TRUE, use_clio=NA) {
+choose_mcns <- function(dataset=getOption("malecns.dataset", default = 'male-cns:v1.0.1'), set=TRUE, use_clio=NA) {
 
   # Public snapshots stay on the public mcns server and can be set up without
   # any clio auth -- keep the manual path.

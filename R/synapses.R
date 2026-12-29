@@ -81,7 +81,7 @@
 mcns_synapse_data <- function(details=FALSE, all_segments=FALSE,
                               path=getOption("malecns.synapses"),
                               dataset=getOption("malecns.dataset",
-                                                default = "male-cns:v1.0")) {
+                                                default = "male-cns:v1.0.1")) {
   if(is.null(path))
     stop("Please use mcns_download_synapses() to download the synapse table or ",
          "set option malecns.synapses to its location.")
