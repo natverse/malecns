@@ -1,58 +1,69 @@
 # Changelog
 
-## malecns (development version)
+## malecns 0.5.0
 
-- Default dataset is now `male-cns:v1.0.1` (previously `male-cns:v1.0`).
-  It has updated metadata, including changes to some cell types, but the
-  segmentation and connections are the same.
-- [`mcns_scene()`](https://natverse.org/malecns/reference/mcns_scene.md)
-  now works with the public releases, including the default dataset.
-  Previously it gave an error for anything except `CNS`.
-- [`mcns_body_annotations()`](https://natverse.org/malecns/reference/mcns_body_annotations.md)
-  works with `male-cns:v1.0.1`, but returns annotations for
-  `male-cns:v1.0`, since that is what Clio has. Use
-  [`mcns_neuprint_meta()`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
-  for the updated metadata.
-- `read_mcns_meshes(type = "small")` now works with the public releases.
-- New `malecns.connections` option lets another package supply the
-  connectivity used by
+This release switches the default dataset to `male-cns:v1.0.1`, which
+updates the metadata (including some cell types) but has the same
+segmentation and connections as `male-cns:v1.0`. It also adds support
+for downloaded copies of the connection, metadata and synapse tables for
+fast and/or offline work.
+
+- Default dataset is now `male-cns:v1.0.1`. Use
+  `options(malecns.dataset="male-cns:v1.0")` to switch back.
+  ([\#40](https://github.com/natverse/malecns/issues/40))
+- add
+  [`mcns_download_connections()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
+  to download the connection table for a public release and use it for
   [`mcns_connection_table()`](https://natverse.org/malecns/reference/mcns_connection_table.md)
   and
   [`mcns_cosine_plot()`](https://natverse.org/malecns/reference/mcns_cosine_plot.md).
-  The default is unchanged. See
-  [`mcns_connection_fun()`](https://natverse.org/malecns/reference/mcns_connection_fun.md).
-- The `malecns.connections` option can also be the path to a connection
-  table downloaded from <https://male-cns.janelia.org/download/>, or a
-  folder with tables for more than one release. Results are the same as
-  from neuprint, but large queries are much faster. See
+  Results are the same as from neuprint, but large queries are much
+  faster. ([\#38](https://github.com/natverse/malecns/issues/38))
+- new `malecns.connections` option to use a connection table (or folder
+  of tables) that you have already downloaded from
+  <https://male-cns.janelia.org/download/>. See
   [`mcns_cached_connections()`](https://natverse.org/malecns/reference/mcns_cached_connections.md).
-- New
-  [`mcns_download_connections()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
-  downloads the connection table for a public release and starts using
-  it.
-- New
+  ([\#38](https://github.com/natverse/malecns/issues/38))
+- add
   [`mcns_download_meta()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
-  keeps a local copy of the metadata for all neurons in a public
-  release.
+  to keep a local copy of the metadata for all neurons, which
   [`mcns_neuprint_meta()`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
-  then uses it, giving faster queries whose results only change when you
-  refresh the copy. Partner names and types from a downloaded connection
-  table use the same copy. You will be warned if neuprint has something
-  newer, which is checked at most once an hour.
+  then uses. You will be warned if neuprint has something newer.
+  ([\#38](https://github.com/natverse/malecns/issues/38))
 - [`mcns_neuprint_meta()`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
   and
   [`mcns_connection_table()`](https://natverse.org/malecns/reference/mcns_connection_table.md)
-  use these local files, with a warning, when neuprint cannot be
-  reached.
-- `male-cns:v1.0.1` can now be used without Clio authentication.
-- New
+  use these local files, with a warning, when neuprint cannot be reached
+  ([\#38](https://github.com/natverse/malecns/issues/38))
+- add
+  [`mcns_download_synapses()`](https://natverse.org/malecns/reference/mcns_download_connections.md)
+  and
   [`mcns_synapse_data()`](https://natverse.org/malecns/reference/mcns_synapse_data.md)
-  gives access to every synapse between neurons as a lazy table for use
-  with dplyr. This needs a local copy of the synapse table, which you
-  can get with
-  [`mcns_download_synapses()`](https://natverse.org/malecns/reference/mcns_download_connections.md).
+  for access to every synapse between neurons as a lazy table for use
+  with dplyr ([\#39](https://github.com/natverse/malecns/issues/39))
+- add
   [`mcns_synapses_in_mesh()`](https://natverse.org/malecns/reference/mcns_synapses_in_mesh.md)
-  finds the synapses inside a mesh.
+  to find the synapses inside a mesh
+  ([\#39](https://github.com/natverse/malecns/issues/39))
+- the `malecns.connections` option also lets another package supply the
+  connectivity. See
+  [`mcns_connection_fun()`](https://natverse.org/malecns/reference/mcns_connection_fun.md).
+  ([\#38](https://github.com/natverse/malecns/issues/38))
+- `male-cns:v1.0.1` can be used without Clio authentication
+  ([\#38](https://github.com/natverse/malecns/issues/38))
+- fix
+  [`mcns_scene()`](https://natverse.org/malecns/reference/mcns_scene.md)
+  and `read_mcns_meshes(type="small")` for the public releases
+  ([\#40](https://github.com/natverse/malecns/issues/40))
+- [`mcns_body_annotations()`](https://natverse.org/malecns/reference/mcns_body_annotations.md)
+  works with `male-cns:v1.0.1` but returns the `male-cns:v1.0`
+  annotations, since that is what Clio has. Use
+  [`mcns_neuprint_meta()`](https://natverse.org/malecns/reference/mcns_neuprint_meta.md)
+  for the updated metadata.
+  ([\#40](https://github.com/natverse/malecns/issues/40))
+
+**Full Changelog**:
+<https://github.com/natverse/malecns/compare/v0.4.2>…v0.5.0
 
 ## malecns 0.4.2
 

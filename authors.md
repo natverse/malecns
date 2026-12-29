@@ -13,13 +13,13 @@ Source:
 Jefferis G (2026). *malecns: Access to the Latest 'Janelia FlyEM'
 Datasets*.
 [doi:10.5281/zenodo.21993185](https://doi.org/10.5281/zenodo.21993185).
-R package version 0.4.2.9000, <https://doi.org/10.5281/zenodo.21993185>.
+R package version 0.5.0, <https://doi.org/10.5281/zenodo.21993185>.
 
     @Manual{,
       title = {malecns: Access to the Latest 'Janelia FlyEM' Datasets},
       author = {Gregory Jefferis},
       year = {2026},
-      note = {R package version 0.4.2.9000},
+      note = {R package version 0.5.0},
       doi = {10.5281/zenodo.21993185},
       url = {https://doi.org/10.5281/zenodo.21993185},
     }

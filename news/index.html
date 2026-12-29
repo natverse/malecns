@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">malecns</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,24 +33,24 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="malecns-development-version">malecns (development version)<a class="anchor" aria-label="anchor" href="#malecns-development-version"></a></h2>
-<ul><li>Default dataset is now <code>male-cns:v1.0.1</code> (previously <code>male-cns:v1.0</code>). It has updated metadata, including changes to some cell types, but the segmentation and connections are the same.</li>
+<h2 class="pkg-version" data-toc-text="0.5.0" id="malecns-050">malecns 0.5.0<a class="anchor" aria-label="anchor" href="#malecns-050"></a></h2>
+<p>This release switches the default dataset to <code>male-cns:v1.0.1</code>, which updates the metadata (including some cell types) but has the same segmentation and connections as <code>male-cns:v1.0</code>. It also adds support for downloaded copies of the connection, metadata and synapse tables for fast and/or offline work.</p>
+<ul><li>Default dataset is now <code>male-cns:v1.0.1</code>. Use <code>options(malecns.dataset="male-cns:v1.0")</code> to switch back. (<a href="https://github.com/natverse/malecns/issues/40" class="external-link">#40</a>)</li>
+<li>add <code><a href="../reference/mcns_download_connections.html">mcns_download_connections()</a></code> to download the connection table for a public release and use it for <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> and <code><a href="../reference/mcns_cosine_plot.html">mcns_cosine_plot()</a></code>. Results are the same as from neuprint, but large queries are much faster. (<a href="https://github.com/natverse/malecns/issues/38" class="external-link">#38</a>)</li>
+<li>new <code>malecns.connections</code> option to use a connection table (or folder of tables) that you have already downloaded from <a href="https://male-cns.janelia.org/download/" class="external-link uri">https://male-cns.janelia.org/download/</a>. See <code><a href="../reference/mcns_cached_connections.html">mcns_cached_connections()</a></code>. (<a href="https://github.com/natverse/malecns/issues/38" class="external-link">#38</a>)</li>
+<li>add <code><a href="../reference/mcns_download_connections.html">mcns_download_meta()</a></code> to keep a local copy of the metadata for all neurons, which <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> then uses. You will be warned if neuprint has something newer. (<a href="https://github.com/natverse/malecns/issues/38" class="external-link">#38</a>)</li>
 <li>
-<code><a href="../reference/mcns_scene.html">mcns_scene()</a></code> now works with the public releases, including the default dataset. Previously it gave an error for anything except <code>CNS</code>.</li>
+<code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> and <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> use these local files, with a warning, when neuprint cannot be reached (<a href="https://github.com/natverse/malecns/issues/38" class="external-link">#38</a>)</li>
+<li>add <code><a href="../reference/mcns_download_connections.html">mcns_download_synapses()</a></code> and <code><a href="../reference/mcns_synapse_data.html">mcns_synapse_data()</a></code> for access to every synapse between neurons as a lazy table for use with dplyr (<a href="https://github.com/natverse/malecns/issues/39" class="external-link">#39</a>)</li>
+<li>add <code><a href="../reference/mcns_synapses_in_mesh.html">mcns_synapses_in_mesh()</a></code> to find the synapses inside a mesh (<a href="https://github.com/natverse/malecns/issues/39" class="external-link">#39</a>)</li>
+<li>the <code>malecns.connections</code> option also lets another package supply the connectivity. See <code><a href="../reference/mcns_connection_fun.html">mcns_connection_fun()</a></code>. (<a href="https://github.com/natverse/malecns/issues/38" class="external-link">#38</a>)</li>
 <li>
-<code><a href="../reference/mcns_body_annotations.html">mcns_body_annotations()</a></code> works with <code>male-cns:v1.0.1</code>, but returns annotations for <code>male-cns:v1.0</code>, since that is what Clio has. Use <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> for the updated metadata.</li>
+<code>male-cns:v1.0.1</code> can be used without Clio authentication (<a href="https://github.com/natverse/malecns/issues/38" class="external-link">#38</a>)</li>
+<li>fix <code><a href="../reference/mcns_scene.html">mcns_scene()</a></code> and <code>read_mcns_meshes(type="small")</code> for the public releases (<a href="https://github.com/natverse/malecns/issues/40" class="external-link">#40</a>)</li>
 <li>
-<code>read_mcns_meshes(type = "small")</code> now works with the public releases.</li>
-<li>New <code>malecns.connections</code> option lets another package supply the connectivity used by <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> and <code><a href="../reference/mcns_cosine_plot.html">mcns_cosine_plot()</a></code>. The default is unchanged. See <code><a href="../reference/mcns_connection_fun.html">mcns_connection_fun()</a></code>.</li>
-<li>The <code>malecns.connections</code> option can also be the path to a connection table downloaded from <a href="https://male-cns.janelia.org/download/" class="external-link uri">https://male-cns.janelia.org/download/</a>, or a folder with tables for more than one release. Results are the same as from neuprint, but large queries are much faster. See <code><a href="../reference/mcns_cached_connections.html">mcns_cached_connections()</a></code>.</li>
-<li>New <code><a href="../reference/mcns_download_connections.html">mcns_download_connections()</a></code> downloads the connection table for a public release and starts using it.</li>
-<li>New <code><a href="../reference/mcns_download_connections.html">mcns_download_meta()</a></code> keeps a local copy of the metadata for all neurons in a public release. <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> then uses it, giving faster queries whose results only change when you refresh the copy. Partner names and types from a downloaded connection table use the same copy. You will be warned if neuprint has something newer, which is checked at most once an hour.</li>
-<li>
-<code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> and <code><a href="../reference/mcns_connection_table.html">mcns_connection_table()</a></code> use these local files, with a warning, when neuprint cannot be reached.</li>
-<li>
-<code>male-cns:v1.0.1</code> can now be used without Clio authentication.</li>
-<li>New <code><a href="../reference/mcns_synapse_data.html">mcns_synapse_data()</a></code> gives access to every synapse between neurons as a lazy table for use with dplyr. This needs a local copy of the synapse table, which you can get with <code><a href="../reference/mcns_download_connections.html">mcns_download_synapses()</a></code>. <code><a href="../reference/mcns_synapses_in_mesh.html">mcns_synapses_in_mesh()</a></code> finds the synapses inside a mesh.</li>
-</ul></div>
+<code><a href="../reference/mcns_body_annotations.html">mcns_body_annotations()</a></code> works with <code>male-cns:v1.0.1</code> but returns the <code>male-cns:v1.0</code> annotations, since that is what Clio has. Use <code><a href="../reference/mcns_neuprint_meta.html">mcns_neuprint_meta()</a></code> for the updated metadata. (<a href="https://github.com/natverse/malecns/issues/40" class="external-link">#40</a>)</li>
+</ul><p><strong>Full Changelog</strong>: <a href="https://github.com/natverse/malecns/compare/v0.4.2" class="external-link uri">https://github.com/natverse/malecns/compare/v0.4.2</a>…v0.5.0</p>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.2" id="malecns-042">malecns 0.4.2<a class="anchor" aria-label="anchor" href="#malecns-042"></a></h2>
 <ul><li>Default dataset is now <code>male-cns:v1.0</code>, the public release (previously <code>male-cns:v0.9</code>). <code>male-cns:v0.9</code> is still selectable via <code><a href="../reference/choose_mcns_dataset.html">choose_mcns_dataset()</a></code> / <code><a href="../reference/with_mcns.html">with_mcns()</a></code> if you need it.</li>
