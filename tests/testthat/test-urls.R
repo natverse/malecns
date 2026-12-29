@@ -28,7 +28,7 @@ test_that("Clio lookups use the first of the releases with the same segmentation
 
   op <- options(malecns.dataset = "male-cns:v1.0.1",
                 malevnc.dataset = "VNC")
-  on.exit(options(op))
+  on.exit(options(op), add = TRUE)
   # neuprint still uses the chosen release
   expect_equal(
     with_mcns_clio(c(getOption("malevnc.dataset"),
@@ -79,7 +79,7 @@ test_that("mcns_scene still sets the DVID node for production", {
     .package = "malevnc")
   local_mocked_bindings(mcns_ids = function(ids, ...) as.character(ids))
   op <- options(malecns.dataset = "male-cns:v1.0.1")
-  on.exit(options(op))
+  on.exit(options(op), add = TRUE)
 
   sc <- fafbseg::ngl_decode_scene(mcns_scene(10360, dataset = "CNS"))
   expect_equal(unlist(sc$layers[["seg-v1.0"]]$segments), "10360")
