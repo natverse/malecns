@@ -1,6 +1,6 @@
 # malecns (development version)
 
-* Default dataset is now `male-cns:v1.0.1` (previously `male-cns:v1.0`). It has updated metadata, including changes to some cell types, but the segmentation and connections are the same. You need this version of malecns for neuprint queries, since the public neuprint server no longer has `male-cns:v1.0`.
+* Default dataset is now `male-cns:v1.0.1` (previously `male-cns:v1.0`). It has updated metadata, including changes to some cell types, but the segmentation and connections are the same.
 * `mcns_scene()` now works with the public releases, including the default dataset. Previously it gave an error for anything except `CNS`.
 * `mcns_body_annotations()` works with `male-cns:v1.0.1`, but returns annotations for `male-cns:v1.0`, since that is what Clio has. Use `mcns_neuprint_meta()` for the updated metadata.
 * `read_mcns_meshes(type = "small")` now works with the public releases.
