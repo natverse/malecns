@@ -2,6 +2,7 @@
 
 * Default dataset is now `male-cns:v1.0.1` (previously `male-cns:v1.0`). It has updated metadata, including changes to some cell types, but the segmentation and connections are the same. You need this version of malecns for neuprint queries, since the public neuprint server no longer has `male-cns:v1.0`.
 * `mcns_scene()` now works with the public releases, including the default dataset. Previously it gave an error for anything except `CNS`.
+* `mcns_body_annotations()` works with `male-cns:v1.0.1`, but returns annotations for `male-cns:v1.0`, since that is what Clio has. Use `mcns_neuprint_meta()` for the updated metadata.
 * New `malecns.connections` option lets another package supply the connectivity used by `mcns_connection_table()` and `mcns_cosine_plot()`. The default is unchanged. See `mcns_connection_fun()`.
 * The `malecns.connections` option can also be the path to a connection table downloaded from <https://male-cns.janelia.org/download/>, or a folder with tables for more than one release. Results are the same as from neuprint, but large queries are much faster. See `mcns_cached_connections()`.
 * New `mcns_download_connections()` downloads the connection table for a public release and starts using it.

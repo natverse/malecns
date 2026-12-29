@@ -47,6 +47,7 @@ read_mcns_meshes <- function(ids, units=c("nm", "raw", "microns"),
   }
   ids=mcns_ids(ids, mustWork=T)
 
+  node=resolve_clio_node(node)
   node=with_mcns({
     malevnc:::manc_nodespec(node, several.ok = F)
   })

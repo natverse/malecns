@@ -45,6 +45,23 @@ clio_dataset <- function(dataset) {
   if(dataset %in% public_releases) sub(patch_version, "\\1", dataset) else dataset
 }
 
+# As with_mcns() but for malevnc functions that read from Clio. Only
+# malevnc.dataset changes, so neuprint queries still use the chosen release.
+with_mcns_clio <- function(expr) {
+  with_clio_dataset <- function(expr) {
+    op <- options(malevnc.dataset = clio_dataset(getOption("malevnc.dataset")))
+    on.exit(options(op))
+    force(expr)
+  }
+  with_mcns(with_clio_dataset(expr))
+}
+
+# malevnc can only look up the "clio" node for a dataset that Clio knows
+resolve_clio_node <- function(node) {
+  if(identical(node, "clio")) with_mcns_clio(malevnc::manc_dvid_node("clio"))
+  else node
+}
+
 mcns_scene4dataset <- function(dataset) {
   malevnc:::flyem_scene4dataset(clio_dataset(dataset))
 }

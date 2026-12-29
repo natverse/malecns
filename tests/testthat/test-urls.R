@@ -25,6 +25,27 @@ test_that("Clio lookups use the first of the releases with the same segmentation
   expect_equal(clio_dataset("male-cns:v1.0"), "male-cns:v1.0")
   expect_equal(clio_dataset("male-cns:v0.9"), "male-cns:v0.9")
   expect_equal(clio_dataset("CNS"), "CNS")
+
+  op <- options(malecns.dataset = "male-cns:v1.0.1",
+                malevnc.dataset = "VNC")
+  on.exit(options(op))
+  # neuprint still uses the chosen release
+  expect_equal(
+    with_mcns_clio(c(getOption("malevnc.dataset"),
+                     getOption("malevnc.neuprint_dataset"))),
+    c("male-cns:v1.0", "male-cns:v1.0.1"))
+  expect_equal(getOption("malevnc.dataset"), "VNC")
+  # and is restored after an error
+  expect_error(with_mcns_clio(stop("oops")), "oops")
+  expect_equal(getOption("malevnc.dataset"), "VNC")
+
+  local_mocked_bindings(
+    manc_body_annotations = function(...) getOption("malevnc.dataset"),
+    manc_dvid_node = function(type) paste(type, getOption("malevnc.dataset")),
+    .package = "malevnc")
+  expect_equal(mcns_body_annotations(1), "male-cns:v1.0")
+  expect_equal(resolve_clio_node("clio"), "clio male-cns:v1.0")
+  expect_equal(resolve_clio_node("neutu"), "neutu")
 })
 
 test_that("mcns_scene works for public releases", {

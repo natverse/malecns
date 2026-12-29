@@ -62,6 +62,7 @@ mcns_dvid_annotations <- function(ids=NULL, node='neutu',
   # manc_ids
   if(!is.null(ids))
     ids=mcns_ids(ids)
+  node=resolve_clio_node(node)
   with_mcns(malevnc::manc_dvid_annotations(ids=ids, node=node,
                                            columns_show=columns_show,
                                            rval=rval,cache=F))
@@ -318,6 +319,11 @@ schema_compare <- function(x) {
 #'   stable set of columns, only returning those that exist for the given query
 #'   ids.
 #'
+#'   Clio only has the original version of each public release. So for
+#'   \code{male-cns:v1.0.1}, which is the same segmentation with updated
+#'   metadata, you will get the annotations for \code{male-cns:v1.0}. Use
+#'   \code{\link{mcns_neuprint_meta}} for the updated metadata.
+#'
 #' @inheritParams malevnc::manc_body_annotations
 #' @param ... Additional arguments passed to \code{\link[pbapply]{pblapply}}
 #' @return A data.frame with metadata
@@ -336,5 +342,5 @@ mcns_body_annotations <- function(ids=NULL, query=NULL, json=FALSE, config=NULL,
                                   show.extra = c("none", "user", "time", "all"),
                                   cache=FALSE, test=FALSE, ...) {
   show.extra=match.arg(show.extra)
-  with_mcns(malevnc::manc_body_annotations(ids=ids, query=query, json=json, config=config, cache = cache, test=test, show.extra=show.extra, ...))
+  with_mcns_clio(malevnc::manc_body_annotations(ids=ids, query=query, json=json, config=config, cache = cache, test=test, show.extra=show.extra, ...))
 }
