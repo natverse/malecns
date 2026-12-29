@@ -4,11 +4,11 @@
 \alias{choose_mcns_dataset}
 \title{Switch the default dataset for \code{mcns_*} functions}
 \usage{
-choose_mcns_dataset(dataset = "male-cns:v1.0")
+choose_mcns_dataset(dataset = "male-cns:v1.0.1")
 }
 \arguments{
 \item{dataset}{The name of the dataset. Defaults to the public
-\code{male-cns:v1.0} release, but e.g. \code{CNS} accesses the private
+\code{male-cns:v1.0.1} release, but e.g. \code{CNS} accesses the private
 production version used to collect any fixes.}
 }
 \description{
@@ -20,10 +20,10 @@ production version used to collect any fixes.}
 }
 \examples{
 \dontrun{
-# use the v1.0 snapshot for the rest of this R session
-choose_mcns_dataset("male-cns:v1.0")
 # use production for the rest of this R session
 choose_mcns_dataset("CNS")
+# go back to the public release
+choose_mcns_dataset("male-cns:v1.0.1")
 }
 }
 \seealso{

@@ -7,18 +7,18 @@
 \title{Download malecns data for faster or repeatable queries}
 \usage{
 mcns_download_connections(
-  dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0.1"),
   dir = NULL
 )
 
 mcns_download_synapses(
-  dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0.1"),
   dir = NULL,
   refresh = FALSE
 )
 
 mcns_download_meta(
-  dataset = getOption("malecns.dataset", default = "male-cns:v1.0"),
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0.1"),
   dir = NULL,
   refresh = FALSE
 )

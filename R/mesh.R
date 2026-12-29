@@ -47,6 +47,7 @@ read_mcns_meshes <- function(ids, units=c("nm", "raw", "microns"),
   }
   ids=mcns_ids(ids, mustWork=T)
 
+  node=resolve_clio_node(node)
   node=with_mcns({
     malevnc:::manc_nodespec(node, several.ok = F)
   })
@@ -65,11 +66,19 @@ read_mcns_mesh <- function(id, node, type, ...) {
     }
   }
   if(type=='small') {
-    ss=malevnc:::flyem_servers4dataset(getOption("malecns.dataset", default = "male-cns:v1.0"))
+    ss=mesh_servers(getOption("malecns.dataset", default = "male-cns:v1.0.1"))
     dvid = ss$dvid
     support = ss$support
     u = glue("{support}/small-mesh?dvid={dvid}&uuid={node}&body={id}&decimation=0.5")
     res=malevnc:::read_neuroglancer_mesh(u, ...)
   }
   res
+}
+
+# Scenes for public releases do not mention the server that makes small meshes
+mesh_servers <- function(dataset) {
+  if(!dataset %in% public_releases)
+    return(malevnc:::flyem_servers4dataset(dataset))
+  list(dvid=choose_mcns(dataset, set = FALSE)$malevnc.server,
+       support="https://ngsupport-bmcp5imp6q-uk.a.run.app")
 }

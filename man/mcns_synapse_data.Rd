@@ -8,7 +8,7 @@ mcns_synapse_data(
   details = FALSE,
   all_segments = FALSE,
   path = getOption("malecns.synapses"),
-  dataset = getOption("malecns.dataset", default = "male-cns:v1.0")
+  dataset = getOption("malecns.dataset", default = "male-cns:v1.0.1")
 )
 }
 \arguments{

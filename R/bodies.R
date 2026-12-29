@@ -18,5 +18,6 @@
 mcns_islatest <- function(ids,node="neutu",
                           method=c("auto", "size", 'sparsevol')) {
   ids=mcns_ids(ids)
+  node=resolve_clio_node(node)
   with_mcns(malevnc::manc_islatest(ids, node=node, method=method))
 }

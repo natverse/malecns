@@ -63,10 +63,10 @@
 #' dr_malecns()
 #'
 #' # run expression without changing default malecns dataset
-#' with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0")
+#' with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0.1")
 #'
 #' # run expression(s) after changing default malecns dataset
-#' choose_mcns_dataset("male-cns:v1.0")
+#' choose_mcns_dataset("male-cns:v1.0.1")
 #' mcns_body_annotations(194965)
 #' choose_mcns_dataset("CNS")
 #' mcns_body_annotations(194965)

@@ -12,9 +12,9 @@
 #'
 #' @param expr An expression involving malecns/malevnc functions to evaluate
 #'   with the specified autosegmentation. .
-#' @param dataset The name of the dataset, e.g. \code{male-cns:v1.0},
-#'   \code{male-cns:v1.0.1}, or \code{CNS}. A third number in the version means
-#'   that the metadata have been updated, but the segmentation has not changed.
+#' @param dataset The name of the dataset, e.g. \code{male-cns:v1.0.1} or
+#'   \code{CNS}. A third number in the version means that the metadata have been
+#'   updated, but the segmentation has not changed.
 #' @family malecns-package
 #' @export
 #' @examples
@@ -24,11 +24,11 @@
 #' \donttest{
 #' # This should work for both clio and neuprint calls, here clio:
 #' # this body was typed after the v1.0 snapshot
-#' with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0")
+#' with_mcns(mcns_body_annotations(194965), dataset = "male-cns:v1.0.1")
 #' with_mcns(mcns_body_annotations(194965), dataset = "CNS")
 #' }
 with_mcns <- function(expr, dataset=getOption("malecns.dataset",
-                                              default = "male-cns:v1.0")) {
+                                              default = "male-cns:v1.0.1")) {
   oldop <- choose_mcns(dataset)
   on.exit(options(oldop))
   oldop2 <- choose_mcns_dataset(dataset)
@@ -39,10 +39,49 @@ with_mcns <- function(expr, dataset=getOption("malecns.dataset",
 # releases that can be used without clio authentication
 public_releases <- c("male-cns:v0.9", "male-cns:v1.0", "male-cns:v1.0.1")
 
+# Clio only has the first of a set of releases with the same segmentation, so
+# e.g. male-cns:v1.0 must be used in place of male-cns:v1.0.1
+clio_dataset <- function(dataset) {
+  if(dataset %in% public_releases) sub(patch_version, "\\1", dataset) else dataset
+}
+
+# As with_mcns() but for malevnc functions that read from Clio. Only
+# malevnc.dataset changes, so neuprint queries still use the chosen release.
+with_mcns_clio <- function(expr) {
+  with_clio_dataset <- function(expr) {
+    op <- options(malevnc.dataset = clio_dataset(getOption("malevnc.dataset")))
+    on.exit(options(op))
+    force(expr)
+  }
+  with_mcns(with_clio_dataset(expr))
+}
+
+# malevnc can only look up the "clio" node for a dataset that Clio knows
+resolve_clio_node <- function(node) {
+  if(identical(node, "clio")) with_mcns_clio(malevnc::manc_dvid_node("clio"))
+  else node
+}
+
+mcns_scene4dataset <- function(dataset) {
+  malevnc:::flyem_scene4dataset(clio_dataset(dataset))
+}
+
+# The main segmentation layer: from DVID for production datasets or a fixed
+# precomputed volume for public releases
+segmentation_layer <- function(sc) {
+  dl=malevnc:::flyem_dvidlayer4scene(sc)
+  if(!is.null(dl)) return(dl$name)
+  isseg=vapply(sc$layers, function(x) identical(x$type, "segmentation") &&
+                 isTRUE(grepl("^seg-", x$name)), logical(1))
+  if(!any(isseg))
+    stop("Unable to find a segmentation layer in the neuroglancer scene!")
+  sc$layers[[which(isseg)[1]]]$name
+}
+
 #' Switch the default dataset for \code{mcns_*} functions
 #'
 #' @param dataset The name of the dataset. Defaults to the public
-#'   \code{male-cns:v1.0} release, but e.g. \code{CNS} accesses the private
+#'   \code{male-cns:v1.0.1} release, but e.g. \code{CNS} accesses the private
 #'   production version used to collect any fixes.
 #' @family malecns-package
 #' @export
@@ -54,12 +93,12 @@ public_releases <- c("male-cns:v0.9", "male-cns:v1.0", "male-cns:v1.0.1")
 #'
 #' @examples
 #' \dontrun{
-#' # use the v1.0 snapshot for the rest of this R session
-#' choose_mcns_dataset("male-cns:v1.0")
 #' # use production for the rest of this R session
 #' choose_mcns_dataset("CNS")
+#' # go back to the public release
+#' choose_mcns_dataset("male-cns:v1.0.1")
 #' }
-choose_mcns_dataset <- function(dataset='male-cns:v1.0') {
+choose_mcns_dataset <- function(dataset='male-cns:v1.0.1') {
   if(dataset=='cns') {
     dataset='CNS'
   }
@@ -84,7 +123,7 @@ choose_mcns_dataset <- function(dataset='male-cns:v1.0') {
 #'   \code{with_mcns} function to do this temporarily unless you have no
 #'   intention of using the male vnc dataset. \emph{To switch the default
 #'   malecns dataset please see \code{choose_mcns_dataset}}.
-choose_mcns <- function(dataset=getOption("malecns.dataset", default = 'male-cns:v1.0'), set=TRUE, use_clio=NA) {
+choose_mcns <- function(dataset=getOption("malecns.dataset", default = 'male-cns:v1.0.1'), set=TRUE, use_clio=NA) {
 
   # Public snapshots stay on the public mcns server and can be set up without
   # any clio auth -- keep the manual path.
@@ -126,22 +165,24 @@ choose_mcns <- function(dataset=getOption("malecns.dataset", default = 'male-cns
 #' @param node Optional node specifier e.g. \code{"neutu", "neuprint"}. The
 #'   default is to use the latest neutu node since the malecns node specified in
 #'   Clio is rarely updated and nodes are used for longer periods compared with
-#'   the male vnc.
+#'   the male vnc. Ignored for public releases such as \code{male-cns:v1.0.1},
+#'   which have a fixed segmentation.
 #'
 #' @return character vector containing URL
 #' @export
 #'
 #' @examples
 #' \dontrun{
-#' mcns_scene(4060524874, open=TRUE, node='neuprint')
-#'
+#' mcns_scene("DNa02", open=TRUE)
+#' # production dataset
+#' mcns_scene(4060524874, open=TRUE, dataset="CNS", node='neuprint')
 #' }
 mcns_scene <- function(ids=NULL, open=FALSE, dataset=getOption('malecns.dataset'), node='neutu') {
-  sc=malevnc:::flyem_scene4dataset(dataset = dataset)
+  sc=mcns_scene4dataset(dataset)
 
   # make sure these are in xyz order ...
   sc$dimensions=sc$dimensions[sort(names(sc$dimensions))]
-  dlname=malevnc:::flyem_dvidlayer4scene(sc)$name
+  dlname=segmentation_layer(sc)
   if(!is.null(ids)) {
     ids=mcns_ids(ids, as_character = T, unique = T, dataset = dataset)
     sc$layers[[dlname]]$segments=ids
@@ -154,10 +195,11 @@ mcns_scene <- function(ids=NULL, open=FALSE, dataset=getOption('malecns.dataset'
   sc$layout='3d'
   sc$position=c(47592.9453125, 26679.951171875, 13109.5)
   sc$projectionScale=55000
-  if(!is.null(node)) {
-    u=sc$layers[[dlname]]$source$url
-    if(is.null(u))
-      stop("Unable to extract segmentation source URL to insert custom DVID node!")
+  u=sc$layers[[dlname]]$source$url
+  if(!is.null(node) && is.null(u))
+    stop("Unable to extract segmentation source URL to insert custom DVID node!")
+  # public releases have a fixed segmentation rather than a DVID node
+  if(!is.null(node) && grepl("^dvid", u)) {
     node=with_mcns(malevnc:::manc_nodespec(node, several.ok = F))
     sc$layers[[dlname]]$source$url=
       sub("(.+org/)([a-f0-9]+)(/segmentation)", paste0("\\1", node, "\\3"), u)
@@ -185,7 +227,7 @@ open_mcns <- function(x, s = rgl::select3d(), coords.only=FALSE,
       xyz = matrix(xyz, ncol = 3)
     }
   }
-  j=malevnc:::flyem_scene4dataset(dataset)
+  j=mcns_scene4dataset(dataset)
   if(is.null(j$position))
     stop("Sorry, this scene URL does not seem to have any navigation information!")
 

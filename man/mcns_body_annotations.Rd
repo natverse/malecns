@@ -51,6 +51,11 @@ In comparison with \code{\link{mcns_dvid_annotations}}, this allows
   Compared with \code{\link{mcns_neuprint_meta}}, it does not produce a
   stable set of columns, only returning those that exist for the given query
   ids.
+
+  Clio only has the original version of each public release. So for
+  \code{male-cns:v1.0.1}, which is the same segmentation with updated
+  metadata, you will get the annotations for \code{male-cns:v1.0}. Use
+  \code{\link{mcns_neuprint_meta}} for the updated metadata.
 }
 \examples{
 \donttest{

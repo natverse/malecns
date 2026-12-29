@@ -1,11 +1,15 @@
 # malecns (development version)
 
+* Default dataset is now `male-cns:v1.0.1` (previously `male-cns:v1.0`). It has updated metadata, including changes to some cell types, but the segmentation and connections are the same. You need this version of malecns for neuprint queries, since the public neuprint server no longer has `male-cns:v1.0`.
+* `mcns_scene()` now works with the public releases, including the default dataset. Previously it gave an error for anything except `CNS`.
+* `mcns_body_annotations()` works with `male-cns:v1.0.1`, but returns annotations for `male-cns:v1.0`, since that is what Clio has. Use `mcns_neuprint_meta()` for the updated metadata.
+* `read_mcns_meshes(type = "small")` now works with the public releases.
 * New `malecns.connections` option lets another package supply the connectivity used by `mcns_connection_table()` and `mcns_cosine_plot()`. The default is unchanged. See `mcns_connection_fun()`.
 * The `malecns.connections` option can also be the path to a connection table downloaded from <https://male-cns.janelia.org/download/>, or a folder with tables for more than one release. Results are the same as from neuprint, but large queries are much faster. See `mcns_cached_connections()`.
 * New `mcns_download_connections()` downloads the connection table for a public release and starts using it.
 * New `mcns_download_meta()` keeps a local copy of the metadata for all neurons in a public release. `mcns_neuprint_meta()` then uses it, giving faster queries whose results only change when you refresh the copy. Partner names and types from a downloaded connection table use the same copy. You will be warned if neuprint has something newer, which is checked at most once an hour.
 * `mcns_neuprint_meta()` and `mcns_connection_table()` use these local files, with a warning, when neuprint cannot be reached.
-* `male-cns:v1.0.1` can now be used without Clio authentication, e.g. `choose_mcns_dataset("male-cns:v1.0.1")`. It has updated metadata but the same segmentation as `male-cns:v1.0`, which is still the default.
+* `male-cns:v1.0.1` can now be used without Clio authentication.
 * New `mcns_synapse_data()` gives access to every synapse between neurons as a lazy table for use with dplyr. This needs a local copy of the synapse table, which you can get with `mcns_download_synapses()`. `mcns_synapses_in_mesh()` finds the synapses inside a mesh.
 
 # malecns 0.4.2
