@@ -96,6 +96,16 @@ test_that("a scene without a segmentation layer gives an error", {
   expect_error(segmentation_layer(sc), "segmentation layer")
 })
 
+test_that("small meshes use the DVID server for public releases", {
+  local_mocked_bindings(
+    flyem_servers4dataset = function(dataset) paste("clio", dataset),
+    .package = "malevnc")
+  expect_equal(mesh_servers("male-cns:v1.0.1")$dvid,
+               "https://emdata-mcns.janelia.org")
+  expect_match(mesh_servers("male-cns:v1.0.1")$support, "^https://")
+  expect_equal(mesh_servers("CNS"), "clio CNS")
+})
+
 test_that("can make a scene for the default dataset", {
   skip_if_not(has_clio(), "Clio auth is not available")
   u <- mcns_scene(10360)
