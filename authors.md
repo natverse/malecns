@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/natverse/malecns/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/natverse/malecns/blob/v0.5.0/inst/CITATION)
 
 Jefferis G (2026). *malecns: Access to the Latest 'Janelia FlyEM'
 Datasets*.
