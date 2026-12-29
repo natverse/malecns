@@ -39,6 +39,28 @@ with_mcns <- function(expr, dataset=getOption("malecns.dataset",
 # releases that can be used without clio authentication
 public_releases <- c("male-cns:v0.9", "male-cns:v1.0", "male-cns:v1.0.1")
 
+# Clio only has the first of a set of releases with the same segmentation, so
+# e.g. male-cns:v1.0 must be used in place of male-cns:v1.0.1
+clio_dataset <- function(dataset) {
+  if(dataset %in% public_releases) sub(patch_version, "\\1", dataset) else dataset
+}
+
+mcns_scene4dataset <- function(dataset) {
+  malevnc:::flyem_scene4dataset(clio_dataset(dataset))
+}
+
+# The main segmentation layer: from DVID for production datasets or a fixed
+# precomputed volume for public releases
+segmentation_layer <- function(sc) {
+  dl=malevnc:::flyem_dvidlayer4scene(sc)
+  if(!is.null(dl)) return(dl$name)
+  isseg=vapply(sc$layers, function(x) identical(x$type, "segmentation") &&
+                 isTRUE(grepl("^seg-", x$name)), logical(1))
+  if(!any(isseg))
+    stop("Unable to find a segmentation layer in the neuroglancer scene!")
+  sc$layers[[which(isseg)[1]]]$name
+}
+
 #' Switch the default dataset for \code{mcns_*} functions
 #'
 #' @param dataset The name of the dataset. Defaults to the public
@@ -126,22 +148,24 @@ choose_mcns <- function(dataset=getOption("malecns.dataset", default = 'male-cns
 #' @param node Optional node specifier e.g. \code{"neutu", "neuprint"}. The
 #'   default is to use the latest neutu node since the malecns node specified in
 #'   Clio is rarely updated and nodes are used for longer periods compared with
-#'   the male vnc.
+#'   the male vnc. Ignored for public releases such as \code{male-cns:v1.0.1},
+#'   which have a fixed segmentation.
 #'
 #' @return character vector containing URL
 #' @export
 #'
 #' @examples
 #' \dontrun{
-#' mcns_scene(4060524874, open=TRUE, node='neuprint')
-#'
+#' mcns_scene("DNa02", open=TRUE)
+#' # production dataset
+#' mcns_scene(4060524874, open=TRUE, dataset="CNS", node='neuprint')
 #' }
 mcns_scene <- function(ids=NULL, open=FALSE, dataset=getOption('malecns.dataset'), node='neutu') {
-  sc=malevnc:::flyem_scene4dataset(dataset = dataset)
+  sc=mcns_scene4dataset(dataset)
 
   # make sure these are in xyz order ...
   sc$dimensions=sc$dimensions[sort(names(sc$dimensions))]
-  dlname=malevnc:::flyem_dvidlayer4scene(sc)$name
+  dlname=segmentation_layer(sc)
   if(!is.null(ids)) {
     ids=mcns_ids(ids, as_character = T, unique = T, dataset = dataset)
     sc$layers[[dlname]]$segments=ids
@@ -154,10 +178,11 @@ mcns_scene <- function(ids=NULL, open=FALSE, dataset=getOption('malecns.dataset'
   sc$layout='3d'
   sc$position=c(47592.9453125, 26679.951171875, 13109.5)
   sc$projectionScale=55000
-  if(!is.null(node)) {
-    u=sc$layers[[dlname]]$source$url
-    if(is.null(u))
-      stop("Unable to extract segmentation source URL to insert custom DVID node!")
+  u=sc$layers[[dlname]]$source$url
+  if(!is.null(node) && is.null(u))
+    stop("Unable to extract segmentation source URL to insert custom DVID node!")
+  # public releases have a fixed segmentation rather than a DVID node
+  if(!is.null(node) && grepl("^dvid", u)) {
     node=with_mcns(malevnc:::manc_nodespec(node, several.ok = F))
     sc$layers[[dlname]]$source$url=
       sub("(.+org/)([a-f0-9]+)(/segmentation)", paste0("\\1", node, "\\3"), u)
@@ -185,7 +210,7 @@ open_mcns <- function(x, s = rgl::select3d(), coords.only=FALSE,
       xyz = matrix(xyz, ncol = 3)
     }
   }
-  j=malevnc:::flyem_scene4dataset(dataset)
+  j=mcns_scene4dataset(dataset)
   if(is.null(j$position))
     stop("Sorry, this scene URL does not seem to have any navigation information!")
 
