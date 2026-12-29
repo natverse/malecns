@@ -58,7 +58,7 @@ Other neurons:
 n30102=read_mcns_neurons(30102)
 # neuronlist
 n30102
-#> 'neuronlist' containing 1 'neuprintneuron' object and 'data.frame' with 54 vars [755.2 kB]
+#> 'neuronlist' containing 1 'neuprintneuron' object and 'data.frame' with 54 vars [755.4 kB]
 boundingbox(n30102)
 #>        [,1]   [,2]   [,3]
 #> [1,] 167968  92448 197856

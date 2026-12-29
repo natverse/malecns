@@ -4,9 +4,7 @@
 
 - Default dataset is now `male-cns:v1.0.1` (previously `male-cns:v1.0`).
   It has updated metadata, including changes to some cell types, but the
-  segmentation and connections are the same. You need this version of
-  malecns for neuprint queries, since the public neuprint server no
-  longer has `male-cns:v1.0`.
+  segmentation and connections are the same.
 - [`mcns_scene()`](https://natverse.org/malecns/reference/mcns_scene.md)
   now works with the public releases, including the default dataset.
   Previously it gave an error for anything except `CNS`.
