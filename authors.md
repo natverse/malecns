@@ -8,9 +8,9 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/natverse/malecns/blob/v0.5.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/natverse/malecns/blob/master/inst/CITATION)
 
-Jefferis G (2026). *malecns: Access to the Latest 'Janelia FlyEM'
+Jefferis G (2027). *malecns: Access to the Latest 'Janelia FlyEM'
 Datasets*.
 [doi:10.5281/zenodo.21993185](https://doi.org/10.5281/zenodo.21993185).
 R package version 0.5.0, <https://doi.org/10.5281/zenodo.21993185>.
@@ -18,7 +18,7 @@ R package version 0.5.0, <https://doi.org/10.5281/zenodo.21993185>.
     @Manual{,
       title = {malecns: Access to the Latest 'Janelia FlyEM' Datasets},
       author = {Gregory Jefferis},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.5.0},
       doi = {10.5281/zenodo.21993185},
       url = {https://doi.org/10.5281/zenodo.21993185},
